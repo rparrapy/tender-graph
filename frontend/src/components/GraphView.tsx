@@ -39,16 +39,16 @@ type GNode = S["GraphNode"];
 
 /** One hue per entity family, at matched lightness so no type shouts; the accent is kept for selection. */
 export const TYPE_COLOR: Record<string, string> = {
-  Tender: "#5b7fa6", Organization: "#5e8a64", Bid: "#c08a3e", Award: "#3f8f8a", Contract: "#6c8f9e", Category: "#9a918a",
+  Tender: "#5b7fa6", Vendor: "#5e8a64", Bid: "#c08a3e", Award: "#3f8f8a", Contract: "#6c8f9e", Category: "#9a918a",
   Lot: "#a89c90", Item: "#b5aca3", BidItem: "#c4bab0", Document: "#8a6fa6", DocumentSection: "#a28bbb", Requirement: "#b27a4a",
   CompanyProfile: "#c0607a", Capability: "#6a6fb0", Certification: "#4f93a8", Brand: "#5a8fc0", KnowledgeAssertion: "#b07090",
   Buyer: "#56606e",
 };
 const color = (t: string) => TYPE_COLOR[t] ?? "#9a918a";
 
-/** Government buyers are Organization nodes; they get their own kind, colour and a building icon to set them apart
- * from suppliers. */
-export const kind = (n: GNode) => (n.type === "Organization" && n.properties?.is_buyer ? "Buyer" : n.type);
+/** Buyers and vendors are both Organization records; the graph names the role. A government buyer gets its own
+ * colour and a building icon; every other organization is a vendor (tenderer or supplier). */
+export const kind = (n: GNode) => (n.type === "Organization" ? (n.properties?.is_buyer ? "Buyer" : "Vendor") : n.type);
 export const BUYER_ICON = `data:image/svg+xml,${encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="${TYPE_COLOR.Buyer}"/>` +
   `<g fill="#fff"><path d="M32 12 51 22H13z"/><rect x="14" y="24" width="36" height="3"/><rect x="18" y="29" width="4" height="14"/>` +
