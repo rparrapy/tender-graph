@@ -99,7 +99,7 @@ export function CompanyPage() {
             </Panel>
             <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
               <Panel title="Participation per month">
-                {i.activity.length ? <MonthlyBars label="Processes bid per month, won highlighted"
+                {i.activity.length ? <MonthlyBars label="Processes bid per month, won highlighted" valueLabel="Processes bid" secondaryLabel="Won"
                   data={i.activity.map((a: Row) => ({ month: a.month, value: a.participations, secondary: a.wins }))} />
                   : <Empty title="No bidding activity">This organization has not bid in the imported processes.</Empty>}
                 <p className="mt-2 flex items-center gap-3 text-xs text-muted">

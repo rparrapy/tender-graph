@@ -27,7 +27,7 @@ export function OverviewPage() {
             </Panel>
             <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
               <Panel title="Tenders published per month">
-                <MonthlyBars height={300} label="Tenders per month" data={d.activity.map((a: Row) => ({ month: a.month, value: a.tenders }))} />
+                <MonthlyBars height={300} label="Tenders per month" valueLabel="Tenders published" data={d.activity.map((a: Row) => ({ month: a.month, value: a.tenders }))} />
               </Panel>
               <Panel title="Largest open tenders" bodyClass="p-0">
                 <table className="table">
