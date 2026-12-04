@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     data_dir: Path = REPO_ROOT / "data"
     relate_db_path: Path = REPO_ROOT / "data" / "demo" / "tendergraph.rl"
     sessions_dir: Path | None = None
+    cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
 
     # LLM. "xai" reads XAI_API_KEY; "openai" reads LLM_API_KEY (any OpenAI-compatible base URL);
     # "test" is Pydantic AI's offline TestModel; "" disables AI features.
