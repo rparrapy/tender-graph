@@ -1,6 +1,7 @@
-import { lazy, Suspense, useMemo, useState, type ReactNode } from "react";
-import type { GraphEdge as RGEdge, GraphNode as RGNode, Theme } from "reagraph";
+import { lazy, Suspense, useMemo, useRef, useState, type ReactNode } from "react";
+import type { GraphCanvasRef, GraphEdge as RGEdge, GraphNode as RGNode, Theme } from "reagraph";
 import type { S } from "../api/client";
+import { num } from "../lib/format";
 import { Badge, Empty } from "./ui";
 
 const GraphCanvas = lazy(() => import("reagraph").then((m) => ({ default: m.GraphCanvas })));
@@ -13,8 +14,27 @@ export const TYPE_COLOR: Record<string, string> = {
   Tender: "#5b7fa6", Organization: "#5e8a64", Bid: "#c08a3e", Award: "#3f8f8a", Contract: "#6c8f9e", Category: "#9a918a",
   Lot: "#a89c90", Item: "#b5aca3", BidItem: "#c4bab0", Document: "#8a6fa6", DocumentSection: "#a28bbb", Requirement: "#b27a4a",
   CompanyProfile: "#c0607a", Capability: "#6a6fb0", Certification: "#4f93a8", Brand: "#5a8fc0", KnowledgeAssertion: "#b07090",
+  Buyer: "#56606e",
 };
 const color = (t: string) => TYPE_COLOR[t] ?? "#9a918a";
+
+/** Government buyers are Organization nodes; they get their own kind, colour and a building icon to set them apart
+ * from suppliers. */
+export const kind = (n: GNode) => (n.type === "Organization" && n.properties?.is_buyer ? "Buyer" : n.type);
+export const BUYER_ICON = `data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="${TYPE_COLOR.Buyer}"/>` +
+  `<g fill="#fff"><path d="M32 12 51 22H13z"/><rect x="14" y="24" width="36" height="3"/><rect x="18" y="29" width="4" height="14"/>` +
+  `<rect x="26" y="29" width="4" height="14"/><rect x="34" y="29" width="4" height="14"/><rect x="42" y="29" width="4" height="14"/>` +
+  `<rect x="13" y="45" width="38" height="4"/></g></svg>`)}`;
+
+/** Records with an amount are sized by log10 of their value in guaraníes (USD already converted by the API at the
+ * record's date): 1 million ₲ is smallest, 100 billion ₲ largest. Other nodes size by relevance. */
+export function nodeSize(n: GNode): number {
+  if (kind(n) === "Buyer") return 11; // an icon reads smaller than a sphere of the same size
+  const v = n.properties?.amount_pyg;
+  if (typeof v === "number" && v > 0) return 3 + Math.min(1, Math.max(0, (Math.log10(v) - 6) / 5)) * 11;
+  return 4 + 6 * (n.relevance ?? 0.5);
+}
 
 const THEME: Theme = {
   canvas: { background: "#fdfbf8", fog: null },
@@ -41,7 +61,8 @@ export function Legend({ types }: { types: string[] }) {
     <ul aria-label="Legend" className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-ink-2">
       {types.map((t) => (
         <li key={t} className="flex items-center gap-1.5">
-          <span className="inline-block size-2.5 rounded-full" style={{ background: color(t) }} />
+          {t === "Buyer" ? <img src={BUYER_ICON} alt="" className="size-3" />
+            : <span className="inline-block size-2.5 rounded-full" style={{ background: color(t) }} />}
           {t}
         </li>
       ))}
@@ -64,8 +85,8 @@ function GraphList({ graph, highlighted, onSelect, selected }: {
             <li key={n.id}>
               <button onClick={() => onSelect(n)} aria-pressed={selected === n.id}
                 className={`w-full rounded px-2 py-1 text-left hover:bg-paper-2 ${selected === n.id ? "bg-paper-2" : ""} ${highlighted.has(n.id) ? "font-medium" : ""}`}>
-                <span className="mr-2 inline-block size-2 rounded-full" style={{ background: color(n.type) }} />
-                <span className="text-muted">{n.type}</span> · {n.label}
+                <span className="mr-2 inline-block size-2 rounded-full" style={{ background: color(kind(n)) }} />
+                <span className="text-muted">{kind(n)}</span> · {n.label}
               </button>
               {rels.length > 0 && (
                 <ul className="ml-6 text-xs text-muted">
@@ -81,27 +102,39 @@ function GraphList({ graph, highlighted, onSelect, selected }: {
 }
 
 export function GraphView({ graph, highlighted = [], selected, onSelect, height = 460, showEdgeLabels = false,
-  hiddenTypes, toolbar, onExpand }: {
+  hiddenTypes, toolbar, onExpand, centerOn }: {
   graph: Graph; highlighted?: string[]; selected?: string | null; onSelect?: (n: GNode | null) => void; height?: number | string;
   showEdgeLabels?: boolean; hiddenTypes?: Set<string>; toolbar?: ReactNode; onExpand?: (n: GNode) => void;
+  /** The starting node: "Recenter" brings it back to the middle at the default zoom. */
+  centerOn?: string | null;
 }) {
+  const canvas = useRef<GraphCanvasRef | null>(null);
   const [gl] = useState(webglAvailable);
   const [asList, setAsList] = useState(false);
   const visible = useMemo(() => {
-    const nodes = graph.nodes.filter((n) => !hiddenTypes?.has(n.type));
+    const nodes = graph.nodes.filter((n) => !hiddenTypes?.has(kind(n)));
     const ids = new Set(nodes.map((n) => n.id));
     return { ...graph, nodes, edges: graph.edges.filter((e) => ids.has(e.source) && ids.has(e.target)) };
   }, [graph, hiddenTypes]);
   const hl = useMemo(() => new Set(highlighted), [highlighted]);
   const nodes: RGNode[] = visible.nodes.map((n) => ({
-    id: n.id, label: n.label.length > 42 ? `${n.label.slice(0, 40)}…` : n.label, fill: color(n.type),
-    size: 4 + 6 * (n.relevance ?? 0.5), data: n,
+    id: n.id, label: n.label.length > 42 ? `${n.label.slice(0, 40)}…` : n.label, fill: color(kind(n)),
+    size: nodeSize(n), icon: kind(n) === "Buyer" ? BUYER_ICON : undefined, data: n,
   }));
   const edges: RGEdge[] = visible.edges.map((e) => ({
     id: e.id, source: e.source, target: e.target, label: e.label, dashed: e.derived,
   }));
   const actives = hl.size ? [...hl, ...visible.edges.filter((e) => hl.has(e.source) && hl.has(e.target)).map((e) => e.id)] : [];
-  const types = [...new Set(visible.nodes.map((n) => n.type))];
+  const types = [...new Set(visible.nodes.map(kind))];
+  const recenter = () => {
+    const c = canvas.current;
+    if (!c) return;
+    c.resetControls(true);
+    const start = centerOn && visible.nodes.some((n) => n.id === centerOn) ? centerOn : null;
+    // The starting node and its direct neighbours, so the view is centred on it at a readable zoom.
+    const around = start ? [start, ...visible.edges.flatMap((e) => (e.source === start ? [e.target] : e.target === start ? [e.source] : []))] : undefined;
+    c.fitNodesInView(around, { animated: true });
+  };
 
   if (!graph.nodes.length) return <Empty title="No connected records">This record has no relationships to show yet.</Empty>;
   const list = !gl || asList;
@@ -112,6 +145,7 @@ export function GraphView({ graph, highlighted = [], selected, onSelect, height 
         <div className="flex items-center gap-2">
           {toolbar}
           {graph.truncated && <Badge tone="warn" title="Limited to the most relevant records">Truncated</Badge>}
+          {!list && <button className="btn btn-sm" onClick={recenter} title="Reset the zoom and center the starting node">Recenter</button>}
           {gl && (
             <button className="btn btn-sm" onClick={() => setAsList((v) => !v)} aria-pressed={asList}>
               {asList ? "Show graph" : "Show as list"}
@@ -125,7 +159,7 @@ export function GraphView({ graph, highlighted = [], selected, onSelect, height 
           <GraphList graph={visible} highlighted={hl} selected={selected} onSelect={(n) => onSelect?.(n)} />
         ) : (
           <Suspense fallback={<div className="skeleton absolute inset-3" />}>
-            <GraphCanvas nodes={nodes} edges={edges} theme={THEME} layoutType="forceDirected2d" draggable
+            <GraphCanvas ref={canvas} nodes={nodes} edges={edges} theme={THEME} layoutType="forceDirected2d" draggable
               labelType={showEdgeLabels ? "all" : "nodes"} edgeArrowPosition="end" edgeLabelPosition="natural"
               selections={selected ? [selected] : []} actives={actives}
               onNodeClick={(n) => onSelect?.(n.data as GNode)} onNodeDoubleClick={(n) => onExpand?.(n.data as GNode)}
@@ -137,30 +171,53 @@ export function GraphView({ graph, highlighted = [], selected, onSelect, height 
   );
 }
 
-export function NodeDetails({ node, onExpand, extra }: { node: GNode; onExpand?: (n: GNode) => void; extra?: ReactNode }) {
-  const props = Object.entries(node.properties ?? {}).filter(([k, v]) => v !== null && v !== "" && !k.startsWith("source_record"));
-  const route = node.type === "Tender" && node.properties?.ocid ? `/tenders/${node.properties.ocid}`
+/** Shown first, in this order; the rest follow as stored. */
+const FIRST = ["tender_title", "buyer_name", "outcome", "status", "amount", "currency", "amount_pyg", "fx_rate", "fx_rate_date", "date",
+  "date_published"];
+
+function value(v: unknown): string {
+  if (typeof v === "number") return num(v);
+  if (typeof v === "boolean") return v ? "yes" : "no";
+  return String(v);
+}
+
+export function NodeDetails({ node, onExpand, onCollapse, extra }: {
+  node: GNode; onExpand?: (n: GNode) => void; onCollapse?: (n: GNode) => void; extra?: ReactNode;
+}) {
+  const p = node.properties ?? {};
+  const props = Object.entries(p)
+    .filter(([k, v]) => v !== null && v !== "" && !k.startsWith("source_record") && k !== "buyer_id" && k !== "fx_source"
+      && !(k === "amount_pyg" && p.currency === "PYG"))
+    .sort(([a], [b]) => (FIRST.indexOf(a) + 1 || 99) - (FIRST.indexOf(b) + 1 || 99));
+  const route = node.type === "Tender" && p.ocid ? `/tenders/${p.ocid}`
     : node.type === "Organization" ? `/companies/${encodeURIComponent(node.id)}` : null;
+  const k = kind(node);
   return (
     <div className="space-y-3 text-sm" data-testid="node-details">
       <div>
         <div className="flex items-center gap-2 text-xs text-muted">
-          <span className="inline-block size-2.5 rounded-full" style={{ background: color(node.type) }} />{node.type}
+          {k === "Buyer" ? <img src={BUYER_ICON} alt="" className="size-3" />
+            : <span className="inline-block size-2.5 rounded-full" style={{ background: color(k) }} />}
+          {k === "Buyer" ? "Government buyer" : k}
         </div>
         <p className="mt-1 font-medium leading-snug">{node.label}</p>
         <p className="fig mt-0.5 break-all text-[0.7rem] text-muted">{node.id}</p>
       </div>
       <div className="flex flex-wrap gap-2">
         {route && <a className="btn btn-sm" href={route}>Open page</a>}
-        {onExpand && <button className="btn btn-sm" onClick={() => onExpand(node)}>Expand neighbors</button>}
+        {onCollapse ? <button className="btn btn-sm" onClick={() => onCollapse(node)}>Collapse neighbors</button>
+          : onExpand && <button className="btn btn-sm" onClick={() => onExpand(node)}>Expand neighbors</button>}
         {node.sourceUrl && <a className="btn btn-sm" href={node.sourceUrl} target="_blank" rel="noreferrer">Source</a>}
       </div>
       {extra}
       <dl className="grid grid-cols-[minmax(0,8rem)_minmax(0,1fr)] gap-x-3 gap-y-1 text-xs">
-        {props.slice(0, 24).map(([k, v]) => (
-          <div key={k} className="contents">
-            <dt className="truncate text-muted">{k.replace(/_/g, " ")}</dt>
-            <dd className="break-words">{String(v)}</dd>
+        {props.slice(0, 26).map(([key, v]) => (
+          <div key={key} className="contents">
+            <dt className="truncate text-muted">{key === "amount_pyg" ? "amount in PYG" : key === "buyer_name" ? "buyer" : key.replace(/_/g, " ")}</dt>
+            <dd className="break-words">
+              {key === "buyer_name" && p.buyer_id ? <a className="underline" href={`/companies/${encodeURIComponent(p.buyer_id)}`}>{String(v)}</a>
+                : <span className={typeof v === "number" ? "fig" : undefined} title={key === "fx_rate" ? p.fx_source : undefined}>{value(v)}</span>}
+            </dd>
           </div>
         ))}
       </dl>

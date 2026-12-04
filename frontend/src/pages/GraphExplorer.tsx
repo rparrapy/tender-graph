@@ -2,18 +2,20 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
 import { api, nodePath, type S } from "../api/client";
-import { GraphView, NodeDetails, type Graph } from "../components/GraphView";
+import { GraphView, kind, NodeDetails, type Graph } from "../components/GraphView";
 import { Empty, ErrorNote, PageHeader, Panel } from "../components/ui";
 
 const EMPTY: Graph = { nodes: [], edges: [], truncated: false, highlightedNodeIds: [], evidence_nodes: {} };
+/** A node remembers which expansion brought it in, so that expansion can be collapsed again. */
+type ENode = S["GraphNode"] & { expandedFrom?: string };
 
-function merge(a: Graph, b: Graph, max: number): Graph {
+function merge(a: Graph, b: Graph, max: number, from?: string): Graph {
   const nodes = new Map(a.nodes.map((n) => [n.id, n]));
   let truncated = a.truncated || b.truncated;
   for (const n of b.nodes) {
     if (nodes.has(n.id)) continue;
     if (nodes.size >= max) { truncated = true; continue; }
-    nodes.set(n.id, n);
+    nodes.set(n.id, from ? ({ ...n, expandedFrom: from } as ENode) : n);
   }
   const edges = new Map(a.edges.map((e) => [e.id, e]));
   for (const e of b.edges) if (nodes.has(e.source) && nodes.has(e.target)) edges.set(e.id, e);
@@ -31,6 +33,7 @@ export function GraphExplorerPage() {
   const [labels, setLabels] = useState(false);
   const [error, setError] = useState<unknown>(null);
   const [loading, setLoading] = useState(false);
+  const expanded = useMemo(() => new Set((graph.nodes as ENode[]).map((n) => n.expandedFrom).filter(Boolean)), [graph]);
   const features = useQuery({ queryKey: ["features"], queryFn: () => api.get<S["Features"]>("/config/features") });
   const schema = useQuery({ queryKey: ["graph-schema"], queryFn: () => api.get<S["GraphSchemaResponse"]>("/graph/schema") });
   const results = useQuery({
@@ -44,7 +47,7 @@ export function GraphExplorerPage() {
     setError(null);
     try {
       const g = await api.get<Graph>(`/graph/nodes/${nodePath(id)}/neighbors`, { limit: reset ? 49 : 20 });
-      setGraph((cur) => (reset ? merge(EMPTY, g, max) : merge(cur, g, max)));
+      setGraph((cur) => (reset ? merge(EMPTY, g, max) : merge(cur, g, max, id)));
       if (reset) setSelected(g.nodes.find((n) => n.id === id) ?? null);
     } catch (e) {
       setError(e);
@@ -53,12 +56,27 @@ export function GraphExplorerPage() {
     }
   };
 
+  /** Removes what expanding `id` added, and everything expanded from those nodes in turn. */
+  const collapse = (id: string) => {
+    const gone = new Set<string>();
+    let frontier = [id];
+    while (frontier.length) {
+      const from = new Set(frontier);
+      frontier = (graph.nodes as ENode[]).filter((n) => n.expandedFrom && from.has(n.expandedFrom) && !gone.has(n.id)).map((n) => n.id);
+      frontier.forEach((x) => gone.add(x));
+    }
+    setGraph((cur) => ({ ...cur, nodes: cur.nodes.filter((n) => !gone.has(n.id)),
+      edges: cur.edges.filter((e) => !gone.has(e.source) && !gone.has(e.target)) }));
+    setSelected((s) => (s && gone.has(s.id) ? null : s));
+  };
+  const toggleNode = (id: string) => (expanded.has(id) ? collapse(id) : expand(id));
+
   useEffect(() => {
     if (focus) expand(focus, true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focus]);
 
-  const types = useMemo(() => [...new Set(graph.nodes.map((n) => n.type))].sort(), [graph]);
+  const types = useMemo(() => [...new Set(graph.nodes.map(kind))].sort(), [graph]);
   const relCounts = useMemo(() => {
     const c: Record<string, number> = {};
     for (const e of graph.edges) c[e.label] = (c[e.label] ?? 0) + 1;
@@ -102,7 +120,7 @@ export function GraphExplorerPage() {
               {types.map((t) => (
                 <label key={t} className="flex items-center gap-2 py-0.5">
                   <input type="checkbox" checked={!hidden.has(t)} onChange={() => toggle(t)} />{t}
-                  <span className="fig ml-auto text-xs text-muted">{graph.nodes.filter((n) => n.type === t).length}</span>
+                  <span className="fig ml-auto text-xs text-muted">{graph.nodes.filter((n) => kind(n) === t).length}</span>
                 </label>
               ))}
             </fieldset>
@@ -112,7 +130,7 @@ export function GraphExplorerPage() {
                 {Object.entries(relCounts).map(([k, v]) => <li key={k} className="flex justify-between"><span>{k}</span><span className="fig text-muted">{v}</span></li>)}
               </ul>
             </div>
-            <p className="text-xs text-muted">{graph.nodes.length} of at most {max} nodes. Double-click a node to expand it.</p>
+            <p className="text-xs text-muted">{graph.nodes.length} of at most {max} nodes. Double-click a node to expand it, and again to collapse it.</p>
           </div>
           <div className="relative min-h-[520px]">
             {error ? <div className="p-3"><ErrorNote error={error} /></div> : !graph.nodes.length ? (
@@ -123,11 +141,12 @@ export function GraphExplorerPage() {
               </div>
             ) : (
               <GraphView graph={graph} selected={selected?.id} onSelect={setSelected} hiddenTypes={hidden} showEdgeLabels={labels}
-                height="100%" onExpand={(n) => expand(n.id)} toolbar={loading ? <span className="text-xs text-muted">Loading…</span> : null} />
+                height="100%" onExpand={(n) => toggleNode(n.id)} centerOn={focus} toolbar={loading ? <span className="text-xs text-muted">Loading…</span> : null} />
             )}
           </div>
           <div className="border-t border-rule p-3 lg:border-t-0 lg:border-l">
-            {selected ? <NodeDetails node={selected} onExpand={(n) => expand(n.id)} /> : (
+            {selected ? <NodeDetails node={selected} onExpand={(n) => expand(n.id)}
+              onCollapse={expanded.has(selected.id) ? (n) => collapse(n.id) : undefined} /> : (
               <div className="space-y-2 text-sm text-muted">
                 <p>Select a node to see its properties and source.</p>
                 {schema.data && <p className="text-xs">{schema.data.labels.length} node types and {schema.data.relationships.length} relationship types in the ontology.</p>}

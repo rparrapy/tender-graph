@@ -57,12 +57,19 @@ test("4. explore the graph and expand a node", async ({ page }) => {
   const list = page.getByTestId("graph-list");
   await expect(list).toBeVisible();
   const count = page.getByText(/of at most \d+ nodes/);
-  // NetCorp: three bids and one award.
-  await expect(count).toContainText("5 of at most");
-  await list.getByRole("button", { name: /Bid · Bid awarded/ }).click();
-  await page.getByTestId("node-details").getByRole("button", { name: "Expand neighbors" }).click();
+  // NetCorp: three bids and one award, plus the two government buyers of those tenders.
+  await expect(count).toContainText("7 of at most");
+  await expect(list.getByRole("button", { name: /^Buyer · / })).toHaveCount(2);
+  await list.getByRole("button", { name: "Bid · Adquisición de switches y routers" }).click();
+  const details = page.getByTestId("node-details");
+  await expect(details).toContainText("Ministerio de Tecnologías (MITIC)");
+  await details.getByRole("button", { name: "Expand neighbors" }).click();
   await expect(list.getByRole("button", { name: /Tender · Adquisición de switches y routers/ })).toBeVisible();
-  await expect(count).not.toContainText("5 of at most");
+  await expect(count).not.toContainText("7 of at most");
+  // Collapsing removes exactly what the expansion added.
+  await details.getByRole("button", { name: "Collapse neighbors" }).click();
+  await expect(count).toContainText("7 of at most");
+  await expect(list.getByRole("button", { name: /Tender · Adquisición de switches y routers/ })).toHaveCount(0);
 });
 
 test("5. inspect an evidence source", async ({ page }) => {

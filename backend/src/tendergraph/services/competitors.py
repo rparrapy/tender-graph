@@ -194,4 +194,5 @@ class CompetitorService:
                                "ORDER BY t.date_published DESC LIMIT 10", {"id": org_id}):
             g.add_node(r["t"], 0.6)
             g.add_edge(org_id, "PUBLISHES", r["t"]["id"])
+        g.enrich(self.db)
         return g.build()

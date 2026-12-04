@@ -55,6 +55,15 @@ it came from, which is checked against the document text; requirements whose quo
 interface labels them as extracted and links to the source document. They are aids for reading the pliego, not a
 legal interpretation of it.
 
+## Exchange rates
+
+USD amounts (46 tenders, awards and contracts in the demo database) are converted to guaraníes for display and graph
+sizing with the Banco Central del Paraguay's daily reference rate (*Cotización Referencial de Monedas*,
+<https://www.bcp.gov.py/webapps/web/cotizacion/monedas-historica>), at the record's own date: publication date for
+tenders, award date for awards, signing date for contracts and the tender's date for bids. A day without a published
+rate uses the latest earlier one. The rates are stored in `backend/src/tendergraph/data/usd_pyg_bcp.csv`; refresh
+them with `uv run python scripts/fetch_usd_pyg.py`. The original amount and currency are always kept and shown.
+
 ## Demo company
 
 "Redes Andinas S.A." is a fictional company created for the demonstration. Its profile, capabilities,

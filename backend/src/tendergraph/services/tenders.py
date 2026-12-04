@@ -279,4 +279,5 @@ class TenderService:
                 g.add_node(r["q"], 0.6)
                 g.add_edge(r["d"]["id"], "HAS_SECTION", r["s"]["id"])
                 g.add_edge(r["s"]["id"], "STATES", r["q"]["id"])
+        g.enrich(self.db)
         return g.build()

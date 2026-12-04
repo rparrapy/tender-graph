@@ -95,7 +95,15 @@ def test_neighbors_are_bounded_and_mix_relationship_types(client):
     from tendergraph.api.graph import _round_robin
 
     g = client.get(f"{API}/graph/nodes/{ORG['netcorp']}/neighbors", params={"limit": 2}).json()
-    assert len(g["nodes"]) == 3 and len(g["edges"]) == 2
+    official = [e for e in g["edges"] if not e["derived"]]
+    assert len(official) == 2
+    # Each bid and award is named after its tender and linked to that tender's buyer by a derived edge.
+    by_id = {n["id"]: n for n in g["nodes"]}
+    for e in official:
+        n = by_id[e["source"]]
+        assert n["label"] == n["properties"]["tender_title"]
+        assert any(d["source"] == n["id"] and d["target"] == n["properties"]["buyer_id"] for d in g["edges"] if d["derived"])
+        assert by_id[n["properties"]["buyer_id"]]["properties"]["is_buyer"]
     # A busy relationship type listed first must not crowd out the others.
     rows = [{"t": "HAS_BID", "i": i} for i in range(5)] + [{"t": "HAS_AWARD", "i": 9}, {"t": "PUBLISHES", "i": 8}]
     assert [r["t"] for r in _round_robin(rows, 4)] == ["HAS_BID", "HAS_AWARD", "PUBLISHES", "HAS_BID"]

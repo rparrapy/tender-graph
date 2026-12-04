@@ -1,3 +1,5 @@
+from tendergraph.fx import to_pyg
+from tendergraph.graph.serialization import short_title
 from tendergraph.services.outcomes import AwardFact, bid_outcome, tender_phase, win_rate
 
 A, B, C = "org:A", "org:B", "org:C"
@@ -57,3 +59,20 @@ def test_win_rate_counts_distinct_processes_and_excludes_unknown():
     assert (wr.processes, wr.wins, wr.partial, wr.losses, wr.unknown_or_pending) == (5, 2, 1, 2, 1)
     assert wr.win_rate == 0.5
     assert win_rate({"p": ["pending"]}).win_rate is None
+
+
+def test_usd_converts_at_the_rate_of_the_records_date():
+    # BCP published 6,980.26 on Friday 2022-09-16 and nothing on the weekend.
+    assert to_pyg(1000.0, "USD", "2022-09-17")["amount_pyg"] == 6_980_260
+    assert to_pyg(1000.0, "USD", "2022-09-15")["fx_rate"] == 6983.66
+    assert to_pyg(5.0, "PYG", "2022-09-17") == {"amount_pyg": 5.0}
+    assert to_pyg(5.0, "EUR", "2022-09-17") is None and to_pyg(None, "USD", "2022-09-17") is None
+
+
+def test_short_title_drops_procurement_codes():
+    assert short_title("LPN Nº 02/2026 - Adquisición de Equipos Informáticos") == "Adquisición de Equipos Informáticos"
+    assert short_title("LPN 46-26 RENOVACIÓN DE LICENCIAS DE BASE DE DATOS INGRES") == "RENOVACIÓN DE LICENCIAS DE BASE DE DATOS…"
+    assert short_title("SBEN1962-25 Adquisición de Equipos") == "Adquisición de Equipos"
+    assert short_title('"Adquisición de Equipos"') == "Adquisición de Equipos"
+    # Words that merely start like a code stay.
+    assert short_title("CONTRATACIÓN DE SERVICIO DE INTERNET") == "CONTRATACIÓN DE SERVICIO DE INTERNET"

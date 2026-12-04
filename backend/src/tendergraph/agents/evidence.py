@@ -93,6 +93,7 @@ class EvidenceCollector:
         for e in chosen:  # calculated relationships, shown dashed so they are never mistaken for official records
             for a, label, b in e.links:
                 g.add_edge(a, label, b, derived=True)
+        g.enrich(db)
         out = g.build()
         out["highlightedNodeIds"] = []
         out["evidence_nodes"] = {e.id: [n for n in e.node_ids if n in g.nodes] for e in chosen}

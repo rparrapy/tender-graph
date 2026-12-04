@@ -5,7 +5,7 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -48,6 +48,12 @@ class Settings(BaseSettings):
     internal_ingestion_token: str = Field(default="", repr=False)
     api_internal_url: str = "http://127.0.0.1:8000/api/v1"
     prefect_ui_url: str = "http://localhost:4200"
+
+    @field_validator("data_dir", "relate_db_path", "sessions_dir")
+    @classmethod
+    def _from_repo_root(cls, v: Path | None) -> Path | None:
+        """Relative paths (as in .env.example) mean the repository root, wherever the API is started from."""
+        return v if v is None or v.is_absolute() else REPO_ROOT / v
 
     @property
     def session_path(self) -> Path:

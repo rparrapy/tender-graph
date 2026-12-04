@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 from typing import Literal
 
 from fastapi import APIRouter, Depends, Query
@@ -10,6 +11,7 @@ from tendergraph.graph.schema import COLORS, LABELS, RELATIONSHIPS, label_of
 from tendergraph.graph.serialization import GraphBuilder
 
 router = APIRouter(prefix="/graph", tags=["graph"])
+MAX_BUYERS = 20  # an expansion adds at most `limit` neighbours, whose tenders have at most this many buyers in view
 
 
 def _label(node_id: str) -> str:
@@ -62,18 +64,20 @@ async def neighbors(node_id: str, st: AppState = Depends(get_state), limit: int 
         "ORDER BY CASE WHEN m:Item OR m:BidItem OR m:Document THEN 1 ELSE 0 END, coalesce(m.date_published, m.date, '') DESC "
         "LIMIT $lim", {"id": node_id, "rel": rel_type, "lim": limit * 10})
     rows = _round_robin(rows, limit)
-    g = GraphBuilder(limit + 1, limit * 2)
+    g = GraphBuilder(limit + 1 + MAX_BUYERS, limit * 3)
     if not rows:
         base = await db.aquery(f"MATCH (n:{label} {{id: $id}}) RETURN n", {"id": node_id})
         if not base:
             raise not_found("Node")
         g.add_node(base[0]["n"], 1.0)
+        await asyncio.to_thread(g.enrich, db, True)
         return g.build()
     g.add_node(rows[0]["n"], 1.0)
     for r in rows:
         g.add_node(r["m"], 0.5)
         a, b = (node_id, r["m"]["id"]) if r["outgoing"] else (r["m"]["id"], node_id)
         g.add_edge(a, r["t"], b)
+    await asyncio.to_thread(g.enrich, db, True)
     return g.build()
 
 
@@ -87,4 +91,5 @@ async def node(node_id: str, st: AppState = Depends(get_state)):
                                        {"id": node_id})
     g = GraphBuilder(1, 0)
     g.add_node(rows[0]["n"], 1.0)
+    await asyncio.to_thread(g.enrich, st.services.db)
     return {"node": g.build()["nodes"][0], "connections": {r["t"]: r["c"] for r in conn}}
