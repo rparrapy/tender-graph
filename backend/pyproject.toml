@@ -1,0 +1,32 @@
+[project]
+name = "tendergraph"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "Amp", email = "amp@ampcode.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "duckdb>=2.0.1",
+    "fastapi>=0.165.1",
+    "fastembed>=0.9.1",
+    "httpx>=0.29.0",
+    "liteparse>=2.22.0",
+    "prefect>=3.9.6",
+    "pyarrow>=26.0.1",
+    "pydantic-ai-slim[openai,xai]>=2.78.0",
+    "pydantic-settings>=2.16.4",
+    "relate-db>=1.5.0",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.9,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]

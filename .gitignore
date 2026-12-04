@@ -1,0 +1,27 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+*.tsbuildinfo
+
+# Data: downloaded, generated or large. The demo database is a release asset (README).
+data/raw/
+data/staging/
+data/processed/
+data/models/
+data/sessions/
+data/demo/*.rl
+data/demo/*.rl.new
+
+# Local
+.env
+.amp/
+.DS_Store
