@@ -1,0 +1,86 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Coral (by request)
+ * nav: sidebar of 7 destinations, collapses to a top menu under 60rem · signature: the evidence graph beside the answer
+ * states: loading, empty, error, full · axes: light/grotesk-sans/warm · posture: restrained · contrast: pass · v2.0.0 */
+@import "tailwindcss";
+@import "./styles/tokens.css";
+@import "./styles/base.css" layer(base);
+
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-outlier);
+  --color-paper: var(--color-paper);
+  --color-paper-2: var(--color-paper-2);
+  --color-paper-3: var(--color-paper-3);
+  --color-cotton: var(--color-cotton);
+  --color-ink: var(--color-ink);
+  --color-ink-2: var(--color-ink-2);
+  --color-muted: var(--color-muted);
+  --color-rule: var(--color-rule);
+  --color-rule-2: var(--color-rule-2);
+  --color-accent: var(--color-accent);
+  --color-accent-2: var(--color-accent-2);
+  --color-board: var(--color-board);
+  --color-board-type: var(--color-board-type);
+  --color-error: var(--color-error);
+  --color-success: var(--color-success);
+}
+
+@layer components {
+  .panel { background: var(--color-cotton); border: 1px solid var(--color-rule); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+  .fig { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  .label { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 36px; padding: 0 var(--space-md);
+    border-radius: var(--radius-input); font-size: var(--text-sm); font-weight: 500; white-space: nowrap; cursor: pointer;
+    border: 1px solid var(--color-rule-2); background: transparent; color: var(--color-ink);
+    transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+  .btn:hover { background: var(--color-paper-2); border-color: var(--color-muted); }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn-primary { background: var(--color-board); border-color: var(--color-board); color: var(--color-board-type); }
+  .btn-primary:hover { background: var(--color-ink-2); border-color: var(--color-ink-2); }
+  .btn:disabled, .btn[aria-disabled="true"] { cursor: not-allowed; background: var(--color-paper-2); border-color: var(--color-rule); color: var(--color-muted); }
+  .btn-sm { min-height: 30px; padding: 0 var(--space-sm); }
+
+  .input { width: 100%; min-height: 36px; padding: 0 var(--space-sm); border-radius: var(--radius-input); border: 1px solid var(--color-rule-2);
+    background: var(--color-cotton); color: var(--color-ink); font-size: var(--text-sm); }
+  .input::placeholder { color: var(--color-muted); }
+  .input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 0; border-color: var(--color-focus); }
+  textarea.input { padding: var(--space-xs) var(--space-sm); min-height: 72px; resize: vertical; line-height: 1.45; }
+
+  .badge { display: inline-flex; align-items: center; gap: var(--space-2xs); padding: 1px var(--space-xs); border-radius: var(--radius-pill); font-size: var(--text-xs);
+    font-weight: 500; line-height: 1.6; border: 1px solid var(--color-rule-2); color: var(--color-ink-2); background: var(--color-paper); white-space: nowrap; }
+  .badge-good { border-color: color-mix(in oklab, var(--color-success) 45%, transparent); color: var(--color-success); background: color-mix(in oklab, var(--color-success) 7%, var(--color-cotton)); }
+  .badge-bad { border-color: color-mix(in oklab, var(--color-error) 45%, transparent); color: var(--color-error); background: color-mix(in oklab, var(--color-error) 6%, var(--color-cotton)); }
+  .badge-warn { border-color: color-mix(in oklab, var(--color-accent-2) 45%, transparent); color: var(--color-accent-2); background: color-mix(in oklab, var(--color-accent) 10%, var(--color-cotton)); }
+
+  .table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+  .table th { text-align: left; font-weight: 500; color: var(--color-muted); padding: var(--space-xs) var(--space-sm); border-bottom: 1px solid var(--color-rule); white-space: nowrap; }
+  .table td { padding: var(--space-xs) var(--space-sm); border-bottom: 1px solid var(--color-rule); vertical-align: top; }
+  .table tr:last-child td { border-bottom: 0; }
+  .table tbody tr:hover td { background: var(--color-paper); }
+  .table .num { text-align: right; font-family: var(--font-outlier); white-space: nowrap; }
+
+  .tab { padding: var(--space-xs) var(--space-sm); font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tab:hover { color: var(--color-ink); }
+  .tab:active { color: var(--color-ink-2); }
+  .tab[aria-selected="true"] { color: var(--color-ink); border-bottom-color: var(--color-accent-2); }
+
+  .link { text-decoration: underline; text-decoration-color: var(--color-rule-2); }
+  .link:hover { text-decoration-color: var(--color-accent-2); }
+
+  .skeleton { background: linear-gradient(90deg, var(--color-paper-2), var(--color-paper-3), var(--color-paper-2)); background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite; border-radius: var(--radius-input); }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+
+  .prose-answer { font-size: var(--text-sm); line-height: 1.6; }
+  .prose-answer p + p, .prose-answer ul, .prose-answer ol, .prose-answer table { margin-top: var(--space-xs); }
+  .prose-answer ul { list-style: disc; padding-left: 1.2rem; } .prose-answer ol { list-style: decimal; padding-left: 1.2rem; }
+  .prose-answer li + li { margin-top: var(--space-3xs); }
+  .prose-answer strong { font-weight: 600; }
+  .prose-answer table { border-collapse: collapse; font-size: var(--text-xs); }
+  .prose-answer th, .prose-answer td { border: 1px solid var(--color-rule); padding: var(--space-3xs) var(--space-2xs); text-align: left; }
+  .cite { display: inline-flex; padding: 0 var(--space-2xs); margin: 0 1px; border-radius: 4px; font-family: var(--font-outlier); font-size: 0.72rem;
+    border: 1px solid var(--color-rule-2); background: var(--color-paper); color: var(--color-ink-2); cursor: pointer; vertical-align: 1px; }
+  .cite:active { transform: translateY(1px); }
+  .cite:hover, .cite[aria-pressed="true"] { border-color: var(--color-accent-2); color: var(--color-accent-2); }
+}

@@ -7,6 +7,7 @@ import time
 
 from tendergraph.extraction.embeddings import get_embedder
 from tendergraph.graph.client import GraphClient
+from tendergraph.graph.schema import fulltext_query
 
 TARGETS = {
     # label, fulltext index, vector index, fields returned
@@ -36,6 +37,9 @@ class RetrievalService:
         self.db = db
 
     def _fulltext(self, label: str, index: str, fields: str, q: str, n: int, ocid: str | None) -> list[dict]:
+        q = fulltext_query(q)
+        if not q:
+            return []
         cond = "WHERE n.ocid = $ocid" if ocid else ""
         return self.db.query(f"MATCH (n:{label}) SEARCH n IN (FULLTEXT INDEX {index} FOR $q LIMIT {n}) SCORE AS score "
                              f"WITH n, score {cond} RETURN {fields}, score ORDER BY score DESC", {"q": q, "ocid": ocid})
@@ -56,10 +60,7 @@ class RetrievalService:
         n = max(limit * 3, 20)
         if strategy in ("hybrid", "fulltext"):
             t = time.perf_counter()
-            try:
-                ft = self._fulltext(label, ft_index, fields, q, n, ocid)
-            except Exception:  # an unparseable query string still allows vector retrieval
-                ft = []
+            ft = self._fulltext(label, ft_index, fields, q, n, ocid)
             timings["fulltext_ms"] = round((time.perf_counter() - t) * 1000, 1)
             cand["fulltext"] = len(ft)
         if strategy in ("hybrid", "vector"):

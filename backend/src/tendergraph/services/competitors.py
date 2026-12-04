@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from tendergraph.graph.client import GraphClient
+from tendergraph.graph.schema import fulltext_query
 from tendergraph.graph.serialization import GraphBuilder
 from tendergraph.services.outcomes import WIN, win_rate
 from tendergraph.services.tenders import TenderService, _recency
@@ -18,7 +19,8 @@ class CompetitorService:
 
     def search(self, q: str | None = None, role: str | None = None, page: int = 1, page_size: int = 20) -> dict:
         cond = f"WHERE {ROLE_FLAG[role]}" if role else ""
-        if q and q.strip():
+        q = fulltext_query(q)
+        if q:
             head = ("MATCH (o:Organization) SEARCH o IN (FULLTEXT INDEX organization_text FOR $q LIMIT 500) "
                     f"SCORE AS score WITH o, score {cond}")
             order = "score DESC, participations DESC"

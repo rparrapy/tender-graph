@@ -29,6 +29,7 @@ class Evidence:
     source_url: str | None = None
     methodology: str | None = None
     data: Any = None
+    links: list[tuple[str, str, str]] = field(default_factory=list)  # derived (source, label, target) from calculations
 
     def public(self) -> dict:
         return {"id": self.id, "kind": self.kind, "title": self.title, "tool": self.tool, "node_ids": self.node_ids,
@@ -41,10 +42,12 @@ class EvidenceCollector:
         self.limitations: list[str] = []
 
     def add(self, kind: Kind, title: str, tool: str, node_ids: list[str | None] | None = None,
-            source_url: str | None = None, methodology: str | None = None, data: Any = None) -> str:
+            source_url: str | None = None, methodology: str | None = None, data: Any = None,
+            links: list[tuple[str, str, str]] | None = None) -> str:
         eid = f"E{len(self.items) + 1}"
         ids = list(dict.fromkeys(i for i in (node_ids or []) if i))
-        self.items[eid] = Evidence(eid, kind, title, tool, ids, source_url, methodology, data)
+        self.items[eid] = Evidence(eid, kind, title, tool, ids, source_url, methodology, data,
+                                   [lk for lk in links or [] if lk[0] and lk[2]])
         return eid
 
     def limit(self, text: str) -> None:
@@ -87,6 +90,9 @@ class EvidenceCollector:
             for r in db.query(f"MATCH (a:{label})-[r]->(b) WHERE a.id IN $ids AND b.id IN $all "
                               "RETURN a.id AS a, type(r) AS t, b.id AS b", {"ids": group, "all": present}):
                 g.add_edge(r["a"], r["t"], r["b"])
+        for e in chosen:  # calculated relationships, shown dashed so they are never mistaken for official records
+            for a, label, b in e.links:
+                g.add_edge(a, label, b, derived=True)
         out = g.build()
         out["highlightedNodeIds"] = []
         out["evidence_nodes"] = {e.id: [n for n in e.node_ids if n in g.nodes] for e in chosen}

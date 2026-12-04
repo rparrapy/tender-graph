@@ -92,3 +92,15 @@ def vector_indexes(dims: int) -> list[str]:
 
 def all_index_statements(dims: int) -> list[str]:
     return CONSTRAINTS + PROPERTY_INDEXES + FULLTEXT_INDEXES + vector_indexes(dims)
+
+
+def fulltext_query(text: str | None) -> str | None:
+    """Turn free text into a query the full-text analyzer accepts: plain words joined with OR.
+
+    The index rejects quoted phrases and query syntax characters, so user and model input is reduced to word terms;
+    BM25 scoring still ranks records matching more of them first.
+    """
+    import re
+
+    words = [w for w in re.findall(r"\w+", text or "") if len(w) > 1 and w.upper() not in ("AND", "OR", "NOT")]
+    return " OR ".join(dict.fromkeys(words[:20])) or None

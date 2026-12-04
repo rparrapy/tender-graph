@@ -34,19 +34,6 @@ async def search_nodes(q: str = Query(min_length=2, max_length=100), st: AppStat
            [{"id": x["id"], "label": x["name"], "type": "Organization"} for x in o["items"]]
 
 
-@router.get("/nodes/{node_id}", response_model=s.NodeDetail)
-async def node(node_id: str, st: AppState = Depends(get_state)):
-    label = _label(node_id)
-    rows = await st.services.db.aquery(f"MATCH (n:{label} {{id: $id}}) RETURN n", {"id": node_id})
-    if not rows:
-        raise not_found("Node")
-    conn = await st.services.db.aquery(f"MATCH (n:{label} {{id: $id}})-[r]-() RETURN type(r) AS t, count(*) AS c",
-                                       {"id": node_id})
-    g = GraphBuilder(1, 0)
-    g.add_node(rows[0]["n"], 1.0)
-    return {"node": g.build()["nodes"][0], "connections": {r["t"]: r["c"] for r in conn}}
-
-
 def _round_robin(rows: list[dict], limit: int) -> list[dict]:
     """Take neighbours alternately from each relationship type so one busy type (e.g. awards) cannot hide the rest."""
     by_type: dict[str, list[dict]] = {}
@@ -60,11 +47,11 @@ def _round_robin(rows: list[dict], limit: int) -> list[dict]:
     return out
 
 
-@router.get("/nodes/{node_id}/neighbors", response_model=s.GraphResponse)
+@router.get("/nodes/{node_id:path}/neighbors", response_model=s.GraphResponse)
 async def neighbors(node_id: str, st: AppState = Depends(get_state), limit: int = Query(25, ge=1, le=100),
                     rel_type: str | None = Query(None, pattern=r"^[A-Z_]+$"),
                     direction: Literal["any", "out", "in"] = "any"):
-    """Incremental expansion: the node plus at most `limit` neighbors, low-value Item/BidItem nodes last."""
+    """Declared before /nodes/{id}: document-derived ids can contain '/'. Incremental expansion: the node plus at most `limit` neighbors, low-value Item/BidItem nodes last."""
     label = _label(node_id)
     db = st.services.db
     pattern = {"any": "-[r]-", "out": "-[r]->", "in": "<-[r]-"}[direction]
@@ -88,3 +75,16 @@ async def neighbors(node_id: str, st: AppState = Depends(get_state), limit: int 
         a, b = (node_id, r["m"]["id"]) if r["outgoing"] else (r["m"]["id"], node_id)
         g.add_edge(a, r["t"], b)
     return g.build()
+
+
+@router.get("/nodes/{node_id:path}", response_model=s.NodeDetail)
+async def node(node_id: str, st: AppState = Depends(get_state)):
+    label = _label(node_id)
+    rows = await st.services.db.aquery(f"MATCH (n:{label} {{id: $id}}) RETURN n", {"id": node_id})
+    if not rows:
+        raise not_found("Node")
+    conn = await st.services.db.aquery(f"MATCH (n:{label} {{id: $id}})-[r]-() RETURN type(r) AS t, count(*) AS c",
+                                       {"id": node_id})
+    g = GraphBuilder(1, 0)
+    g.add_node(rows[0]["n"], 1.0)
+    return {"node": g.build()["nodes"][0], "connections": {r["t"]: r["c"] for r in conn}}

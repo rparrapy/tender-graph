@@ -7,6 +7,7 @@ from dataclasses import asdict, dataclass
 from datetime import date
 
 from tendergraph.graph.client import GraphClient
+from tendergraph.graph.schema import fulltext_query
 from tendergraph.graph.serialization import GraphBuilder
 
 SUMMARY = """t.id AS id, t.ocid AS ocid, t.title AS title, t.status AS status, t.status_details AS status_details,
@@ -69,8 +70,9 @@ class TenderService:
             where.append("EXISTS { MATCH (t)-[:CLASSIFIED_AS]->(c:Category) WHERE toString(c.code) STARTS WITH $category }")
             params["category"] = category
         cond = ("WHERE " + " AND ".join(where)) if where else ""
-        if q and q.strip():
-            params["q"] = q.strip()
+        q = fulltext_query(q)
+        if q:
+            params["q"] = q
             head = ("MATCH (t:Tender) SEARCH t IN (FULLTEXT INDEX tender_text FOR $q LIMIT 1000) SCORE AS score "
                     f"WITH t, score {cond}")
             order = SORTS.get(sort, SORTS["relevance"])

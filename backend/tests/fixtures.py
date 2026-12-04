@@ -100,7 +100,7 @@ T2 = record(2, "Provisión de firewall perimetral", MITIC, "complete",
 T3 = record(3, "Switches de acceso para red LAN", MOPC, "active",
             [item("1", "Switch de acceso 24 puertos", "43222612", 30, 4_000_000)], [],
             date="2026-02-01T10:00:00Z", amount=150_000_000,
-            documents=[{"id": "pliego", "title": "Pliego de bases y condiciones", "documentType": "biddingDocuments",
+            documents=[{"id": "/LE3CwLAk8+b==", "title": "Pliego de bases y condiciones", "documentType": "biddingDocuments",
                         "documentTypeDetails": "Pliego de bases y condiciones", "format": "application/json",
                         "url": "https://www.contrataciones.gov.py/datos/api/v3/doc/pliego/3"}])
 T4 = record(4, "Cableado estructurado de oficinas", MOPC, "complete",
@@ -112,7 +112,7 @@ RECORDS = [T1, T2, T3, T4]
 OCID = {i + 1: r["ocid"] for i, r in enumerate(RECORDS)}
 ORG = {name: f"org:{p['id']}" for name, p in
        (("mitic", MITIC), ("mopc", MOPC), ("netcorp", NETCORP), ("secusoft", SECUSOFT), ("cablemax", CABLEMAX))}
-PLIEGO_DOC = f"document:{OCID[3]}:pliego"
+PLIEGO_DOC = f"document:{OCID[3]}:/LE3CwLAk8+b=="
 
 
 def requirement_batch() -> IngestionBatch:
@@ -124,7 +124,7 @@ def requirement_batch() -> IngestionBatch:
              "mandatory"),
             ("2", "brand_authorization", "brand:cisco", "Cisco", "Se requiere carta de autorización del fabricante Cisco.", "mandatory"),
             ("3", "technical_specifications", "capability:network-equipment-supply-switches-routers",
-             "Network equipment supply (switches, routers)", "Experiencia en provisión de switches.", "desirable")]
+             "Network equipment supply (switches, routers)", "Experiencia en provisión de switches.", "optional")]
     rel_for = {"certifications": "REQUIRES_CERTIFICATION", "brand_authorization": "REQUIRES_BRAND",
                "technical_specifications": "REQUIRES_CAPABILITY"}
     label_for = {"certifications": "Certification", "brand_authorization": "Brand", "technical_specifications": "Capability"}

@@ -4,6 +4,7 @@ with its `evidence_id`. Results are trimmed for the model; the full records stay
 from __future__ import annotations
 
 import asyncio
+import functools
 import re
 from functools import partial
 from typing import Literal
@@ -131,7 +132,9 @@ async def get_competitor_profile(ctx: RunContext[AgentDeps], organization: str |
     i = await _run(s.competitors.intelligence, oid)
     eid = ctx.deps.evidence.add("calculation", f"Competitor profile: {d['name']}", "get_competitor_profile",
                                 [oid] + [b["id"] for b in i["main_customers"]] + [c["id"] for c in i["frequent_competitors"]],
-                                source_url=d.get("source_url"), methodology=i["methodology"])
+                                source_url=d.get("source_url"), methodology=i["methodology"],
+                                links=[(oid, "BIDS_WITH_BUYER", b["id"]) for b in i["main_customers"]]
+                                + [(oid, "COMPETES_WITH", c["id"]) for c in i["frequent_competitors"]])
     if not d.get("ruc"):
         ctx.deps.evidence.limit(f"{d['name']} has no RUC in the records, so its history may be split across names.")
     return {"evidence_id": eid, **_trim(d, ("id", "name", "ruc", "roles", "entity_type")),
@@ -148,7 +151,8 @@ async def find_likely_competitors(ctx: RunContext[AgentDeps], ocid: str | None =
     for c in res["items"]:
         nodes += [c["id"]] + [f"tender:{t['ocid']}" for t in c["evidence_tenders"][:3]]
     eid = ctx.deps.evidence.add("calculation", f"Likely competitors for {o}", "find_likely_competitors", nodes,
-                                methodology=res["methodology"])
+                                methodology=res["methodology"],
+                                links=[(c["id"], "LIKELY_COMPETITOR_FOR", f"tender:{o}") for c in res["items"]])
     return {"evidence_id": eid, "methodology": res["methodology"], "similar_tenders_considered": res["similar_considered"],
             "competitors": [{"id": c["id"], "name": c["name"], "ranking_score": c["ranking_score"],
                              "signals": c["signals"],
@@ -184,6 +188,7 @@ async def get_buyer_history(ctx: RunContext[AgentDeps], buyer: str | None = None
                            " t.date_published AS date_published ORDER BY t.date_published DESC LIMIT 10", {"id": bid})
     eid = ctx.deps.evidence.add("calculation", f"Buyer history: {summary[0]['name']}", "get_buyer_history",
                                 [bid] + [w["id"] for w in winners] + [r["id"] for r in recent],
+                                links=[(bid, "AWARDS_TO", w["id"]) for w in winners],
                                 methodology="Counts distinct tenders the buyer published; winners count distinct "
                                             "processes with an active or completed award to the supplier.")
     return {"evidence_id": eid, "buyer_id": bid, **summary[0], "top_categories": cats, "top_winners": winners,
@@ -349,7 +354,23 @@ async def query_graph_readonly(ctx: RunContext[AgentDeps], cypher: str, purpose:
     return {"evidence_id": eid, "rows": rows, "row_count": len(rows), "truncated_at": MAX_ROWS}
 
 
-ALL_TOOLS = [search_tenders, get_tender, find_similar_tenders, get_tender_bidders, get_bidder_outcomes,
+def _safe(fn):
+    """A failing tool reports the error to the model, which can retry or say what it could not find, instead of
+    aborting the whole answer."""
+
+    @functools.wraps(fn)
+    async def wrapper(ctx: RunContext[AgentDeps], *args, **kwargs):
+        try:
+            return await fn(ctx, *args, **kwargs)
+        except ModelRetry:
+            raise
+        except Exception as e:  # noqa: BLE001
+            return {"error": f"{type(e).__name__}: {str(e)[:300]}"}
+
+    return wrapper
+
+
+ALL_TOOLS = [_safe(f) for f in (search_tenders, get_tender, find_similar_tenders, get_tender_bidders, get_bidder_outcomes,
              get_competitor_profile, find_likely_competitors, get_buyer_history, get_comparable_prices,
              search_documents, get_tender_requirements, get_company_profile, assess_requirement_fit,
-             get_evidence_subgraph, propose_knowledge_update, query_graph_readonly]
+             get_evidence_subgraph, propose_knowledge_update, query_graph_readonly)]

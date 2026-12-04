@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 from tendergraph.graph.schema import RELATIONSHIPS
 
 SCHEMA = "\n".join(f"- (:{a})-[:{t}]->(:{b}): {d}" for t, a, b, d in RELATIONSHIPS)
@@ -43,8 +45,26 @@ Award(status, amount, currency, date), Category(code, name), Requirement(categor
 """
 
 
-def context_note(tender_ocid: str | None, organization_id: str | None) -> str:
+SPANISH = {"que", "qué", "de", "los", "las", "el", "la", "para", "quién", "quiénes", "cuál", "cuáles", "cuánto", "cómo",
+           "con", "por", "en", "es", "son", "una", "un", "del", "licitación", "licitaciones", "empresa", "proveedores"}
+ENGLISH = {"the", "which", "who", "what", "how", "is", "are", "of", "for", "with", "and", "to", "do", "does", "my",
+           "this", "tender", "tenders", "supplier", "suppliers", "company", "win", "bid"}
+
+
+def reply_language(prompt: str | None) -> str:
+    """English or Spanish, from the user's own words; the model otherwise drifts to the Spanish of the records."""
+    words = re.findall(r"[a-záéíóúñü]+", (prompt or "").lower())
+    es = sum(w in SPANISH for w in words) + 2 * ("¿" in (prompt or ""))
+    en = sum(w in ENGLISH for w in words)
+    return "Spanish" if es > en else "English"
+
+
+def context_note(tender_ocid: str | None, organization_id: str | None, prompt: str | None = None) -> str:
     parts = []
+    if prompt:
+        lang = reply_language(prompt)
+        parts.append(f"The user wrote in {lang}. Write the entire answer, including the Limitations line, in {lang}; "
+                     "keep tender titles and organization names exactly as recorded.")
     if tender_ocid:
         parts.append(f"The user has selected tender {tender_ocid}; 'this tender' refers to it.")
     if organization_id:

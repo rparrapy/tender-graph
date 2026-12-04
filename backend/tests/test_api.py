@@ -101,6 +101,22 @@ def test_neighbors_are_bounded_and_mix_relationship_types(client):
     assert [r["t"] for r in _round_robin(rows, 4)] == ["HAS_BID", "HAS_AWARD", "PUBLISHES", "HAS_BID"]
     assert client.get(f"{API}/graph/nodes/tender:ocds-missing-1/neighbors").status_code == 404
     assert client.get(f"{API}/graph/nodes/nolabel:1").status_code == 404
+    # DNCP document ids contain '/'.
+    doc = client.get(f"{API}/graph/nodes/{PLIEGO_DOC}/neighbors").json()
+    assert "HAS_SECTION" in {e["label"] for e in doc["edges"]}
+    assert client.get(f"{API}/graph/nodes/{PLIEGO_DOC}").json()["connections"]["HAS_SECTION"] == 1
+
+
+@pytest.mark.parametrize("q", ['"switches y routers"', "switch AND (router", "C++ / firewall!", "¿?"])
+def test_free_text_queries_never_fail(client, q):
+    assert client.get(f"{API}/tenders", params={"q": q}).status_code == 200
+    assert client.get(f"{API}/organizations", params={"q": q}).status_code == 200
+    assert client.get(f"{API}/search", params={"q": q}).status_code == 200
+
+
+def test_multi_word_search_matches_any_word(client):
+    ocids = {t["ocid"] for t in client.get(f"{API}/tenders", params={"q": '"firewall cableado"'}).json()["items"]}
+    assert ocids == {OCID[2], OCID[4]}
 
 
 def test_hybrid_search_finds_requirements(client):
@@ -132,6 +148,18 @@ def test_internal_batches_require_token_and_reject_official_labels(client):
 def test_readonly_cypher_rejects_writes(query):
     with pytest.raises(ValueError):
         validate_readonly(query)
+
+
+@pytest.mark.parametrize("prompt, lang", [
+    ("Who are the likely competitors for this tender?", "English"),
+    ("¿Quiénes son los competidores probables de esta licitación?", "Spanish"),
+    ("Which suppliers win most licitaciones de equipos de red?", "English"),
+    ("cuánto se pagó por switches en 2025", "Spanish"),
+])
+def test_reply_language_follows_the_user(prompt, lang):
+    from tendergraph.agents.instructions import reply_language
+
+    assert reply_language(prompt) == lang
 
 
 def test_readonly_cypher_allows_reads_and_bounds_rows():
