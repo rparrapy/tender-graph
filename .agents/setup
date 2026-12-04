@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Prepares an Amp orb for TenderGraph: backend (uv, Python 3.13), frontend (pnpm), the relate CLI for bulk imports,
+# the Playwright browser for the end-to-end suite, and the prebuilt demo database when it is published.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+step() { printf '\n== %s (%ss)\n' "$1" "$SECONDS"; }
+
+step "backend dependencies"
+(cd backend && uv sync --frozen)
+
+step "frontend dependencies"
+command -v pnpm >/dev/null || corepack enable
+(cd frontend && pnpm install --frozen-lockfile)
+
+step "relate CLI"
+if [ ! -x "$HOME/.local/bin/relate" ]; then
+  curl -sSfL --compressed https://relatedb.ai/install.sh | bash
+fi
+
+step "Playwright chromium"
+(cd frontend && pnpm exec playwright install chromium)
+
+step "local configuration"
+[ -f .env ] || cp -- .env.example .env
+
+step "demo database"
+db=data/demo/tendergraph.rl
+if [ ! -f "$db" ]; then
+  mkdir -p data/demo
+  # Published as a release asset; until it exists, build it with `make ingest`.
+  if curl -fsSL --retry 2 -o "$db.part" https://github.com/rparrapy/tender-graph/releases/latest/download/tendergraph.rl; then
+    mv "$db.part" "$db"
+  else
+    rm -f "$db.part"
+    echo "Demo database not available as a release asset; run 'make ingest' to build it."
+  fi
+fi
+
+step "done"
