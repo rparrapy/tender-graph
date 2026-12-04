@@ -171,7 +171,7 @@ class Analyst:
         cited = ev.cited(answer)
         graph = ev.graph(self.services.db, cited or None) if ev.items else {"nodes": [], "edges": [], "truncated": False,
                                                                             "evidence_nodes": {}}
-        first = re.split(r"(?<=[.!?])\s+", re.sub(r"\[E\d+(?:\s*,\s*E\d+)*\]", "", answer).strip(), maxsplit=1)[0]
+        first = re.split(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])", re.sub(r"\s*\[E\d+(?:\s*,\s*E\d+)*\]", "", answer).strip(), maxsplit=1)[0]
         return {
             "answer": answer, "summary": first[:300], "claims": ev.claims(answer),
             "evidence": [e.public() | {"cited": e.id in cited} for e in ev.items.values()],

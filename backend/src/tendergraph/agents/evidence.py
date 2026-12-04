@@ -61,9 +61,9 @@ class EvidenceCollector:
     def claims(self, answer: str) -> list[dict]:
         """Split the answer into sentences and keep the ones that cite evidence."""
         out = []
-        for sentence in re.split(r"(?<=[.!?])\s+|\n+", answer):
+        for sentence in re.split(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡*\[-])|\n+", answer):
             ids = [i for i in self.cited(sentence)]
-            text = CITE.sub("", sentence).strip(" -*#")
+            text = re.sub(r"\s*" + CITE.pattern, "", sentence).strip(" -*#")
             if ids and text:
                 out.append({"text": text, "evidence_ids": ids})
         return out

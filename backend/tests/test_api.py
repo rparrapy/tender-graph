@@ -185,7 +185,8 @@ def test_agent_streams_tools_evidence_and_keeps_history(store, settings):
 
     from tendergraph.main import create_app
 
-    model = TestModel(call_tools=["get_tender_bidders", "find_likely_competitors"])
+    answer = "NetCorp S.A. won this tender [E1]. Both are likely competitors on similar tenders [E2]."
+    model = TestModel(call_tools=["get_tender_bidders", "find_likely_competitors"], custom_output_text=answer)
     with TestClient(create_app(settings, db=store, model=model)) as c:
         sid = c.post(f"{API}/agent/sessions", json={"tender_ocid": OCID[1]}).json()["id"]
         events = _events(c, sid, "Who bid on this tender?")
@@ -197,6 +198,11 @@ def test_agent_streams_tools_evidence_and_keeps_history(store, settings):
         assert {e["tool"] for e in done["evidence"]} == started
         bidders = next(e for e in done["evidence"] if e["tool"] == "get_tender_bidders")
         assert {ORG["netcorp"], ORG["secusoft"], f"tender:{OCID[1]}"} <= set(bidders["node_ids"])
+        # Abbreviations such as "S.A." do not end a sentence; each claim keeps its own citation.
+        assert done["summary"] == "NetCorp S.A. won this tender."
+        assert done["claims"] == [{"text": "NetCorp S.A. won this tender.", "evidence_ids": ["E1"]},
+                                  {"text": "Both are likely competitors on similar tenders.", "evidence_ids": ["E2"]}]
+        assert all(e["cited"] for e in done["evidence"])
         graph = next(d for n, d in events if n == "graph")
         assert ORG["netcorp"] in {n["id"] for n in graph["nodes"]}
 
