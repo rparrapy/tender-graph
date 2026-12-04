@@ -10,6 +10,19 @@ from pathlib import Path
 from tendergraph.config import get_settings
 
 
+def tender_text(title: str | None, description: str | None, item_text: str | None) -> str:
+    """What a tender's embedding encodes: title, description and its item descriptions."""
+    return ". ".join(x for x in (title, description, (item_text or "")[:800]) if x)
+
+
+def section_text(title: str | None, text: str | None) -> str:
+    return f"{title}. {(text or '')[:2000]}"
+
+
+def requirement_text(description: str | None, source_text: str | None) -> str:
+    return f"{description}. {source_text}"
+
+
 class EmbeddingCache:
     """Append-only JSONL cache: {"k": sha1(model|text), "v": [...]}."""
 

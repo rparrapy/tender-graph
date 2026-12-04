@@ -17,7 +17,12 @@ from prefect.cache_policies import NO_CACHE
 
 from tendergraph.config import get_settings
 from tendergraph.extraction.documents import DocumentError, Section, content_hash, fetch, parse
-from tendergraph.extraction.embeddings import EmbeddingCache, get_embedder
+from tendergraph.extraction.embeddings import (
+    EmbeddingCache,
+    get_embedder,
+    requirement_text,
+    section_text,
+)
 from tendergraph.extraction.requirements import RequirementExtractor
 from tendergraph.graph.repository import BatchNode, BatchRel, IngestionBatch, apply_batch
 from tendergraph.llm import build_model, model_name
@@ -157,10 +162,10 @@ async def process_documents(docs: list[dict], direct: bool, force: bool) -> dict
             targets = [x for x in sections if x.extract]
             results = await asyncio.gather(*(extract(x) for x in targets))
             extracted = {sec.position: r for sec, r in zip(targets, results, strict=True)}
-            sec_vecs = await asyncio.to_thread(emb.embed, [f"{x.title}. {x.text[:2000]}" for x in sections], cache)
+            sec_vecs = await asyncio.to_thread(emb.embed, [section_text(x.title, x.text) for x in sections], cache)
             keys = [(p, j) for p, rs in extracted.items() for j in range(len(rs))]
-            vecs = await asyncio.to_thread(emb.embed, [f"{extracted[p][j]['description']}. {extracted[p][j]['source_text']}"
-                                                       for p, j in keys], cache) if keys else []
+            vecs = await asyncio.to_thread(emb.embed, [requirement_text(extracted[p][j]["description"],
+                                                                        extracted[p][j]["source_text"]) for p, j in keys], cache) if keys else []
             batch = build_batch(doc, kind, digest, sections, extracted, sec_vecs, dict(zip(keys, vecs, strict=True)),
                                 method)
             await writer.write(batch)

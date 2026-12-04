@@ -24,7 +24,7 @@ from prefect import flow, get_run_logger, task
 from prefect.cache_policies import NO_CACHE
 
 from tendergraph.config import get_settings
-from tendergraph.extraction.embeddings import EmbeddingCache, get_embedder
+from tendergraph.extraction.embeddings import EmbeddingCache, get_embedder, tender_text
 from tendergraph.graph.schema import all_index_statements
 from tendergraph.ingestion.publishers.base import CategoryFilter
 from tendergraph.ingestion.publishers.paraguay import get_publisher
@@ -150,8 +150,7 @@ def embed_tenders(rows: Rows) -> dict:
     emb = get_embedder()
     cache = EmbeddingCache(get_settings().data_dir / "staging" / "embedding_cache.jsonl")
     tenders = list(rows.nodes["Tender"].values())
-    texts = [". ".join(x for x in (t.get("title"), t.get("description"), (t.get("item_text") or "")[:800]) if x)
-             for t in tenders]
+    texts = [tender_text(t.get("title"), t.get("description"), t.get("item_text")) for t in tenders]
     for t, v in zip(tenders, emb.embed(texts, cache=cache), strict=True):
         t["embedding"] = v
         t["embedding_model"] = emb.model

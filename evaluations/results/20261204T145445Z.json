@@ -1,0 +1,1568 @@
+{
+ "started_at": "2026-12-04T14:54:45+00:00",
+ "model": "xai:grok-4.20-0309-non-reasoning",
+ "modes": [
+  "text",
+  "graph",
+  "hybrid"
+ ],
+ "question_ids": [
+  "D1",
+  "D2",
+  "A1",
+  "A2",
+  "A3",
+  "M1",
+  "M2",
+  "M3",
+  "U1",
+  "U2",
+  "U3",
+  "C1",
+  "C2",
+  "C3",
+  "X1",
+  "X2",
+  "I1",
+  "I2",
+  "I3"
+ ],
+ "file": "20261204T145445Z.json",
+ "gold": {
+  "D1": [
+   [
+    {
+     "id": "tender:ocds-03ad3f-421836-1",
+     "name": "Ministerio de Economía y Finanzas",
+     "amount": 6405189585.0
+    }
+   ]
+  ],
+  "D2": [
+   [
+    {
+     "id": "tender:ocds-03ad3f-485905-1",
+     "name": "Banco Nacional de Fomento (BNF)",
+     "status": "active"
+    }
+   ]
+  ],
+  "A1": [
+   [
+    {
+     "id": "org:DNCP-SICP-CODE-21",
+     "name": "Corte Suprema de Justicia (CSJ)",
+     "n": 266
+    }
+   ]
+  ],
+  "A2": [
+   [
+    {
+     "id": "org:PY-RUC-80013889-9",
+     "processes": 276,
+     "awarded": 220
+    }
+   ]
+  ],
+  "A3": [
+   [
+    {
+     "id": "org:PY-RUC-80013889-9",
+     "name": "DATA SYSTEMS SA EMISORA DE CAPITAL ABIERTO",
+     "n": 33
+    },
+    {
+     "id": "org:PY-RUC-80017709-6",
+     "name": "SDA PARAGUAY",
+     "n": 29
+    },
+    {
+     "id": "org:PY-RUC-80046953-4",
+     "name": "INFORMATION TECHNOLOGY CONSULTING SUPPORT SOCIEDAD ANONIMA",
+     "n": 28
+    },
+    {
+     "id": "org:PY-RUC-80013979-8",
+     "name": "TECNOLOGIA EN ELECTRONICA E INFORMATICA SA (T.E.I.S.A.)",
+     "n": 27
+    },
+    {
+     "id": "org:PY-RUC-80000727-1",
+     "name": "PARASOFT S.R.L.",
+     "n": 15
+    }
+   ]
+  ],
+  "M1": [
+   [
+    {
+     "id": "org:PY-RUC-80046953-4",
+     "name": "INFORMATION TECHNOLOGY CONSULTING SUPPORT SOCIEDAD ANONIMA",
+     "n": 93
+    },
+    {
+     "id": "org:PY-RUC-80020475-1",
+     "name": "DIVISERV SA",
+     "n": 50
+    },
+    {
+     "id": "org:PY-RUC-80013217-3",
+     "name": "OLAM SRL",
+     "n": 40
+    },
+    {
+     "id": "org:PY-RUC-80013889-9",
+     "name": "DATA SYSTEMS SA EMISORA DE CAPITAL ABIERTO",
+     "n": 38
+    },
+    {
+     "id": "org:PY-RUC-80030218-4",
+     "name": "DATA LAB SA",
+     "n": 35
+    },
+    {
+     "id": "org:PY-RUC-80098601-6",
+     "name": "Emprendimientos del Sur S.A.",
+     "n": 35
+    }
+   ]
+  ],
+  "M2": [
+   [
+    {
+     "id": "org:PY-RUC-80010664-4",
+     "name": "EXCELSIS S.A.",
+     "n": 16
+    },
+    {
+     "id": "org:PY-RUC-80064041-1",
+     "name": "ONE S.A. ",
+     "n": 11
+    },
+    {
+     "id": "org:PY-RUC-80015538-6",
+     "name": "NETLOGIC S.R.L.",
+     "n": 10
+    },
+    {
+     "id": "org:PY-RUC-80060858-5",
+     "name": "TECHNOMA SAECA",
+     "n": 10
+    },
+    {
+     "id": "org:PY-RUC-80013889-9",
+     "name": "DATA SYSTEMS SA EMISORA DE CAPITAL ABIERTO",
+     "n": 7
+    },
+    {
+     "id": "org:PY-RUC-80022674-7",
+     "name": "LOGICALIS PARAGUAY S.A.",
+     "n": 7
+    }
+   ]
+  ],
+  "M3": [
+   [
+    {
+     "id": "org:DNCP-SICP-CODE-392",
+     "name": "Dirección Nacional de Ingresos Tributarios (DNIT)",
+     "n": 17
+    },
+    {
+     "id": "org:DNCP-SICP-CODE-305",
+     "name": "Ministerio de Economía y Finanzas",
+     "n": 13
+    },
+    {
+     "id": "org:DNCP-SICP-CODE-39",
+     "name": "Banco Central del Paraguay (BCP)",
+     "n": 10
+    }
+   ]
+  ],
+  "U1": [
+   [
+    {
+     "id": "org:PY-RUC-932171-3",
+     "name": "RUBEN GUERRERO QUIÑONEZ"
+    },
+    {
+     "id": "org:PY-RUC-80111254-0",
+     "name": "IBL INGENIERIA SRL"
+    },
+    {
+     "id": "org:PY-RUC-80095054-2",
+     "name": "ACA TECHNICAL SUPPORT SA"
+    },
+    {
+     "id": "org:PY-RUC-80060869-0",
+     "name": "Friotexs G S.R.L."
+    },
+    {
+     "id": "org:PY-RUC-80023115-5",
+     "name": "VILLANUEVA INGENIERIA Y SERVICIOS S.R.L"
+    },
+    {
+     "id": "org:PY-RUC-80017169-1",
+     "name": "IOCON SRL"
+    },
+    {
+     "id": "org:PY-RUC-80006573-5",
+     "name": "FRIO UNIVERSAL SRL "
+    },
+    {
+     "id": "org:PY-RUC-3778332-7",
+     "name": "Nelson Raul Coronel Segovia"
+    },
+    {
+     "id": "org:PY-RUC-2278535-3",
+     "name": "CARLOS ALBERTO HOLTZBERGER ZAPATTINI"
+    },
+    {
+     "id": "org:PY-RUC-1255284-4",
+     "name": "LUIS ALBERTO VILLAMAYOR HERMOSA"
+    },
+    {
+     "id": "org:PY-RUC-1151277-6",
+     "name": "JUAN EDGAR FLEITAS VALDEZ "
+    },
+    {
+     "id": "org:PY-RUC-1122358-8",
+     "name": "RICARDO AGRIPINO GALARZA CHAMORRO"
+    }
+   ]
+  ],
+  "U2": [
+   [
+    {
+     "id": "org:PY-RUC-80046953-4",
+     "name": "INFORMATION TECHNOLOGY CONSULTING SUPPORT SOCIEDAD ANONIMA",
+     "n": 136
+    }
+   ]
+  ],
+  "U3": [
+   [
+    {
+     "id": "org:PY-RUC-80013217-3",
+     "n": 102
+    }
+   ]
+  ],
+  "C1": [
+   [
+    {
+     "id": "certification:iso-27001",
+     "name": "ISO 27001"
+    },
+    {
+     "id": "certification:iso-9001",
+     "name": "ISO 9001"
+    },
+    {
+     "id": "certification:cgeit",
+     "name": "CGEIT"
+    },
+    {
+     "id": "certification:cism",
+     "name": "CISM"
+    },
+    {
+     "id": "certification:lead-auditor-27001",
+     "name": "Lead Auditor 27001"
+    },
+    {
+     "id": "certification:lpt",
+     "name": "LPT"
+    },
+    {
+     "id": "certification:giac",
+     "name": "GIAC"
+    },
+    {
+     "id": "certification:cissp",
+     "name": "CISSP"
+    },
+    {
+     "id": "certification:oscp",
+     "name": "OSCP"
+    },
+    {
+     "id": "certification:ceh",
+     "name": "CEH"
+    },
+    {
+     "id": "certification:iso-20000",
+     "name": "ISO 20000"
+    },
+    {
+     "id": "certification:cpen",
+     "name": "CPEN"
+    }
+   ]
+  ],
+  "C2": [
+   [
+    {
+     "id": "tender:ocds-03ad3f-484233-1",
+     "name": "ocds-03ad3f-484233-1",
+     "buyer": "Dirección Nacional de Ingresos Tributarios (DNIT)"
+    }
+   ]
+  ],
+  "C3": [
+   [
+    {
+     "id": "tender:ocds-03ad3f-485905-1",
+     "name": "ocds-03ad3f-485905-1"
+    },
+    {
+     "id": "tender:ocds-03ad3f-479386-1",
+     "name": "ocds-03ad3f-479386-1"
+    },
+    {
+     "id": "tender:ocds-03ad3f-485021-1",
+     "name": "ocds-03ad3f-485021-1"
+    },
+    {
+     "id": "tender:ocds-03ad3f-490700-1",
+     "name": "ocds-03ad3f-490700-1"
+    }
+   ]
+  ],
+  "X1": [
+   [
+    {
+     "id": "brand:ibm-power10",
+     "name": "IBM Power10"
+    },
+    {
+     "id": "brand:ibm",
+     "name": "IBM"
+    },
+    {
+     "id": "brand:ibm-power",
+     "name": "IBM Power"
+    },
+    {
+     "id": "brand:cisco",
+     "name": "Cisco"
+    },
+    {
+     "id": "brand:hitachi",
+     "name": "Hitachi"
+    },
+    {
+     "id": "brand:c-a-s",
+     "name": "C.A.S"
+    }
+   ],
+   [
+    {
+     "id": "org:PY-RUC-80060858-5",
+     "name": "TECHNOMA SAECA",
+     "n": 17
+    },
+    {
+     "id": "org:PY-RUC-80013889-9",
+     "name": "DATA SYSTEMS SA EMISORA DE CAPITAL ABIERTO",
+     "n": 13
+    },
+    {
+     "id": "org:PY-RUC-80015538-6",
+     "name": "NETLOGIC S.R.L.",
+     "n": 8
+    },
+    {
+     "id": "org:PY-RUC-80094652-9",
+     "name": "Isa Paraguay S.A.",
+     "n": 6
+    },
+    {
+     "id": "org:PY-RUC-80016715-5",
+     "name": "COMTEL SOCIEDAD ANÓNIMA",
+     "n": 4
+    },
+    {
+     "id": "org:PY-RUC-80010664-4",
+     "name": "EXCELSIS S.A.",
+     "n": 4
+    }
+   ]
+  ],
+  "X2": [
+   [
+    {
+     "id": "certification:iso-9001",
+     "name": "ISO 9001"
+    },
+    {
+     "id": "certification:xdr",
+     "name": "XDR"
+    },
+    {
+     "id": "certification:ceh-master",
+     "name": "CEH MASTER"
+    },
+    {
+     "id": "certification:ceh",
+     "name": "CEH"
+    }
+   ],
+   [
+    {
+     "id": "org:PY-RUC-80046953-4",
+     "name": "INFORMATION TECHNOLOGY CONSULTING SUPPORT SOCIEDAD ANONIMA",
+     "n": 17
+    },
+    {
+     "id": "org:PY-RUC-80013889-9",
+     "name": "DATA SYSTEMS SA EMISORA DE CAPITAL ABIERTO",
+     "n": 10
+    },
+    {
+     "id": "org:PY-RUC-80000727-1",
+     "name": "PARASOFT S.R.L.",
+     "n": 7
+    },
+    {
+     "id": "org:PY-RUC-80018668-0",
+     "name": "PRINTEC SA",
+     "n": 6
+    },
+    {
+     "id": "org:PY-RUC-80017709-6",
+     "name": "SDA PARAGUAY",
+     "n": 6
+    }
+   ]
+  ],
+  "I1": [],
+  "I2": [],
+  "I3": []
+ },
+ "results": [
+  {
+   "id": "D1",
+   "category": "direct",
+   "mode": "text",
+   "answer": "**The buyer and estimated amount for tender ocds-03ad3f-421836-1 could not be found in the available procurement records.**\n\n- No tender matching the exact OCID ocds-03ad3f-421836-1 appears in searches of tender summaries or related document sections/requirements [E1, E2, E3, E4, E5, E6, E7, E8, E9, E10].\n- Similar OCIDs (e.g., ocds-03ad3f-424426-1) have buyers such as Universidad Nacional de Asunción (UNA) and amounts like 249,203,329 PYG, but these are distinct records.\n\n**Limitations:** The specific tender may not be indexed, may use a slightly different identifier, or may lack processed data in the system; verify directly on the DNCP/contrataciones.gov.py portal.",
+   "input_tokens": 47656,
+   "output_tokens": 423,
+   "requests": 11,
+   "tool_calls": 10,
+   "error": null,
+   "latency_s": 14.66,
+   "tool_ms": 2153.7,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": false,
+   "numbers_ok": false,
+   "evidence_completeness": 0.5,
+   "correct": false
+  },
+  {
+   "id": "D1",
+   "category": "direct",
+   "mode": "graph",
+   "answer": "The buyer of tender **ocds-03ad3f-421836-1** is **Ministerio de Economía y Finanzas**, with an estimated amount of **6,405,189,585 PYG**. [E1]\n\n- Tender title: \"Adquisición de equipos informáticos y softwares para el Ministerio de Hacienda\" (published 2023-07-07, submission deadline 2023-07-28). [E1]\n- It is a complete national public tender with 28 items across 28 lots, mainly in computer equipment, software, and related categories. [E1]\n\n**Limitations:** Some lots remain unsuccessful with no awards recorded; the provided amount is the overall tender estimate.",
+   "input_tokens": 8060,
+   "output_tokens": 168,
+   "requests": 2,
+   "tool_calls": 1,
+   "error": null,
+   "latency_s": 4.59,
+   "tool_ms": 177.8,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": true,
+   "numbers_ok": true,
+   "evidence_completeness": 1.0,
+   "correct": true
+  },
+  {
+   "id": "D1",
+   "category": "direct",
+   "mode": "hybrid",
+   "answer": "The buyer of tender **ocds-03ad3f-421836-1** is **Ministerio de Economía y Finanzas**, with an estimated amount of **6,405,189,585 PYG**. [E1]\n\n- Tender title: \"Adquisición de equipos informáticos y softwares para el Ministerio de Hacienda\" (status: complete). [E1]\n- It was published on 2023-07-07 with a submission deadline of 2023-07-28. [E1]\n- The tender includes 28 items across 28 lots, mainly in computer equipment, software, and related categories. [E1]\n\n**Limitations:** Some lots remain unsuccessful or incomplete; the amount is the published estimate (actual awarded value may differ where contracts were signed).",
+   "input_tokens": 8820,
+   "output_tokens": 183,
+   "requests": 2,
+   "tool_calls": 1,
+   "error": null,
+   "latency_s": 4.84,
+   "tool_ms": 172.8,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": true,
+   "numbers_ok": true,
+   "evidence_completeness": 1.0,
+   "correct": true
+  },
+  {
+   "id": "D2",
+   "category": "direct",
+   "mode": "text",
+   "answer": "The tender titled **SERVICIO DE TEST DE SEGURIDAD DE HACKEO INTERNO Y EXTERNO** is **active** and was published by **Banco Nacional de Fomento (BNF)**. [E1]\n\n- Exact match: ocid ocds-03ad3f-485905-1, published 2026-08-04, amount PYG 350,000,000. [E1]\n- Related prior versions from the same buyer exist (one unsuccessful in 2023, one complete in 2024). [E1]\n\n**Limitations:** Future publication date listed; verify the official DNCP page for any updates.",
+   "input_tokens": 3635,
+   "output_tokens": 169,
+   "requests": 2,
+   "tool_calls": 1,
+   "error": null,
+   "latency_s": 4.34,
+   "tool_ms": 1762.0,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": true,
+   "numbers_ok": null,
+   "evidence_completeness": 1.0,
+   "correct": true
+  },
+  {
+   "id": "D2",
+   "category": "direct",
+   "mode": "graph",
+   "answer": "",
+   "error": "ModelServerError: status_code: 500, model_name: grok-4.20-0309-non-reasoning, body: Internal error during token generation",
+   "input_tokens": null,
+   "output_tokens": null,
+   "requests": null,
+   "tool_calls": 0,
+   "latency_s": 31.26,
+   "tool_ms": 0,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": false,
+   "numbers_ok": null,
+   "evidence_completeness": 0.0,
+   "correct": false
+  },
+  {
+   "id": "D2",
+   "category": "direct",
+   "mode": "hybrid",
+   "answer": "The tender titled \"SERVICIO DE TEST DE SEGURIDAD DE HACKEO INTERNO Y EXTERNO\" is **active** and was published by **Banco Nacional de Fomento (BNF)**. [E1]\n\n- It has an estimated amount of 350,000,000 PYG, was published on 2026-08-04, and has a submission deadline of 2026-08-17. [E1]\n- This appears to be a recurring procurement need for BNF (multiple similar past tenders exist, some unsuccessful or complete). [E1]\n\n**Limitations:** Search results show over 1,000 total matches for related terms, so this may not be the only active tender with a very similar title.",
+   "input_tokens": 6692,
+   "output_tokens": 183,
+   "requests": 2,
+   "tool_calls": 1,
+   "error": null,
+   "latency_s": 3.06,
+   "tool_ms": 315.5,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": true,
+   "numbers_ok": null,
+   "evidence_completeness": 1.0,
+   "correct": true
+  },
+  {
+   "id": "A1",
+   "category": "aggregate",
+   "mode": "text",
+   "answer": "",
+   "error": "UsageLimitExceeded: The next request would exceed the request_limit of 14. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-li",
+   "input_tokens": null,
+   "output_tokens": null,
+   "requests": null,
+   "tool_calls": 18,
+   "latency_s": 14.29,
+   "tool_ms": 5238.4,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": false,
+   "numbers_ok": false,
+   "evidence_completeness": 0.0,
+   "correct": false
+  },
+  {
+   "id": "A1",
+   "category": "aggregate",
+   "mode": "graph",
+   "answer": "**Corte Suprema de Justicia (CSJ) published the most tenders, with 266.**\n\n- This is based on counting all tenders linked to buyers via the PUBLISHES relationship in the dataset. [E1]\n\n**Limitations:** This reflects only the tenders present in the current OCDS-derived graph; it does not include any unprocessed or external records.",
+   "input_tokens": 5465,
+   "output_tokens": 156,
+   "requests": 2,
+   "tool_calls": 1,
+   "error": null,
+   "latency_s": 2.51,
+   "tool_ms": 101.8,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": true,
+   "numbers_ok": true,
+   "evidence_completeness": 1.0,
+   "correct": true
+  },
+  {
+   "id": "A1",
+   "category": "aggregate",
+   "mode": "hybrid",
+   "answer": "**Corte Suprema de Justicia (CSJ) published the most tenders, with 266.**\n\n- This is based on counting all tenders linked to buyers via the PUBLISHES relationship in the dataset [E1].\n\n**Limitations:** This reflects only the tenders present in the current graph; it does not include any unprocessed or external records.",
+   "input_tokens": 6225,
+   "output_tokens": 152,
+   "requests": 2,
+   "tool_calls": 1,
+   "error": null,
+   "latency_s": 2.83,
+   "tool_ms": 308.8,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": true,
+   "numbers_ok": true,
+   "evidence_completeness": 1.0,
+   "correct": true
+  },
+  {
+   "id": "A2",
+   "category": "aggregate",
+   "mode": "text",
+   "answer": "**DATA SYSTEMS SA EMISORA DE CAPITAL ABIERTO bid in at least 15 procurement processes and was awarded (fully or partially) in at least 4 of them.**\n\n- The company appears as a bidder in 15 distinct tenders (mostly data center maintenance, replication, servers, and related IT services), based on full-text and semantic search results across tender records. [E1, E4, E5]\n- It was awarded in the following complete-status tenders: \"SERVICIO DE REPLICACION DE DATA CENTER\" (DINATRAN), \"MANTENIMIENTO PREVENTIVO Y CORRECTIVO DE LOS EQUIPOS DEL DATA CENTER DE LA CORTE SUPREMA DE JUSTICIA...\" (CSJ, 2021), \"MANTENIMIENTO PREVENTIVO Y CORRECTIVO DE LOS EQUIPOS DEL DATA CENTER DE LA CORTE SUPREMA DE JUSTICIA...\" (CSJ, 2023), and others implied by award-linked hits. [E5]\n- Additional processes include unsuccessful or cancelled ones (e.g., the first call for CSJ data center maintenance) where it bid but was not awarded. [E1, E3]\n\n**Limitations:** Search results are based on text matches and may not capture every bid or award if the exact organization name varies in records; detailed bid outcomes and award amounts are not shown in the retrieved summaries.",
+   "input_tokens": 57962,
+   "output_tokens": 521,
+   "requests": 8,
+   "tool_calls": 7,
+   "error": null,
+   "latency_s": 10.37,
+   "tool_ms": 1485.4,
+   "unsupported_numbers": 2,
+   "unsupported_values": [
+    15.0,
+    15.0
+   ],
+   "names_ok": null,
+   "numbers_ok": false,
+   "evidence_completeness": 0.0,
+   "correct": false
+  },
+  {
+   "id": "A2",
+   "category": "aggregate",
+   "mode": "graph",
+   "answer": "**DATA SYSTEMS SA EMISORA DE CAPITAL ABIERTO bid in 276 procurement processes and was awarded fully or partially in 220 of them [E1].**\n\n- Total participations (distinct processes with a bid or tenderer listing): 276 [E1].\n- Fully awarded processes: 79 [E1].\n- Partially awarded processes: 141 [E1].\n- Therefore, processes with full or partial award: 79 + 141 = 220 [E1].\n- Unsuccessful: 49; disqualified: 0; pending/unknown: 7 (win rate calculated on 269 resolved processes) [E1].\n\n**Limitations:** Pending or unknown outcomes (7 processes) are excluded from the win-rate basis; some bid amounts are not recorded.",
+   "input_tokens": 13967,
+   "output_tokens": 184,
+   "requests": 2,
+   "tool_calls": 1,
+   "error": null,
+   "latency_s": 3.54,
+   "tool_ms": 230.7,
+   "unsupported_numbers": 2,
+   "unsupported_values": [
+    220.0,
+    220.0
+   ],
+   "names_ok": null,
+   "numbers_ok": true,
+   "evidence_completeness": 1.0,
+   "correct": true
+  },
+  {
+   "id": "A2",
+   "category": "aggregate",
+   "mode": "hybrid",
+   "answer": "**DATA SYSTEMS SA EMISORA DE CAPITAL ABIERTO bid in 276 procurement processes and was awarded fully or partially in 220 of them [E1].**\n\n- It participated in 276 distinct processes (counting each process once even if multiple awards occurred).  \n- Outcomes: 79 fully awarded + 141 partially awarded = 220 successful processes; 49 unsuccessful; 7 pending/unknown (excluded from win-rate calculation).  \n- This yields an 81.8% win rate on the 269 processes with resolved outcomes [E1].  \n\n**Limitations:** The figures reflect only processes with recorded participation in the DNCP/OCDS data; very old or unprocessed tenders may be missing.",
+   "input_tokens": 10588,
+   "output_tokens": 171,
+   "requests": 2,
+   "tool_calls": 1,
+   "error": null,
+   "latency_s": 2.96,
+   "tool_ms": 132.4,
+   "unsupported_numbers": 2,
+   "unsupported_values": [
+    220.0,
+    220.0
+   ],
+   "names_ok": null,
+   "numbers_ok": true,
+   "evidence_completeness": 1.0,
+   "correct": true
+  },
+  {
+   "id": "A3",
+   "category": "aggregate",
+   "mode": "text",
+   "answer": "**No specific suppliers are recorded as having won the most (or any) tenders from the Corte Suprema de Justicia in the available data.**\n\n- 12+ complete tenders published by \"Corte Suprema de Justicia (CSJ)\" were retrieved, mostly for IT equipment, data center maintenance, networking, storage extensions, and licenses (e.g., Fortinet wireless access points, Huawei storage warranty extension, IBM/Lenovo equipment maintenance, router/firewall acquisition) with amounts ranging from ~115M to 2.15B PYG [E1, E2, E3].\n- These records include buyer, title, status, date, and amount details but contain no award decisions, awarded organizations, or winner names.\n- Related document sections and requirements frequently reference \"proveedor adjudicado\" or \"empresa adjudicada\" in generic contract terms, delivery rules, and guarantees, but do not name actual winners [E4, E5, E6].\n\n**Limitations:** Award and supplier data appear missing from the indexed records (common for some tenders); official DNCP sources or full tender documents should be checked for complete award history.",
+   "input_tokens": 57703,
+   "output_tokens": 451,
+   "requests": 7,
+   "tool_calls": 6,
+   "error": null,
+   "latency_s": 10.01,
+   "tool_ms": 1219.7,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": false,
+   "numbers_ok": null,
+   "evidence_completeness": 0.0,
+   "correct": false
+  },
+  {
+   "id": "A3",
+   "category": "aggregate",
+   "mode": "graph",
+   "answer": "**DATA SYSTEMS SA EMISORA DE CAPITAL ABIERTO has won the most tenders from the Corte Suprema de Justicia, with 33 awards.**\n\n- The buyer has published 266 tenders since 2010, mainly in IT hardware, networking, maintenance, and temporary labor categories. [E1]\n- Top winners by processes won: DATA SYSTEMS SA EMISORA DE CAPITAL ABIERTO (33), SDA PARAGUAY (29), INFORMATION TECHNOLOGY CONSULTING SUPPORT SOCIEDAD ANONIMA (28), TECNOLOGIA EN ELECTRONICA E INFORMATICA SA (T.E.I.S.A.) (27), and PARASOFT S.R.L. (15). [E1]\n- These suppliers dominate awards in the buyer's primary categories (e.g., computers, UPS units, internet installation, and hardware maintenance). [E1]\n\n**Limitations:** This reflects awarded processes only; many tenders may have no recorded award or multiple winners per process. Recent tenders (up to 2026) are mostly active.",
+   "input_tokens": 6634,
+   "output_tokens": 223,
+   "requests": 2,
+   "tool_calls": 1,
+   "error": null,
+   "latency_s": 3.65,
+   "tool_ms": 74.3,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": true,
+   "numbers_ok": null,
+   "evidence_completeness": 1.0,
+   "correct": true
+  },
+  {
+   "id": "A3",
+   "category": "aggregate",
+   "mode": "hybrid",
+   "answer": "**DATA SYSTEMS SA EMISORA DE CAPITAL ABIERTO has won the most tenders (33) from the Corte Suprema de Justicia, followed by SDA PARAGUAY (29) and INFORMATION TECHNOLOGY CONSULTING SUPPORT SOCIEDAD ANONIMA (28).** [E1]\n\n- The buyer has published 266 tenders since 2010, mainly in IT hardware, networking, maintenance, and temporary labor. [E1]\n- Top 10 winners by processes won:  \n  | Rank | Supplier | Wins |  \n  |------|----------|------|  \n  | 1 | DATA SYSTEMS SA EMISORA DE CAPITAL ABIERTO | 33 |  \n  | 2 | SDA PARAGUAY | 29 |  \n  | 3 | INFORMATION TECHNOLOGY CONSULTING SUPPORT SOCIEDAD ANONIMA | 28 |  \n  | 4 | TECNOLOGIA EN ELECTRONICA E INFORMATICA SA (T.E.I.S.A.) | 27 |  \n  | 5 | PARASOFT S.R.L. | 15 |  \n  | 6 | SSD S.R.L. | 11 |  \n  | 7 | OFFICE COMPU SA | 10 |  \n  | 8 | DOCUMENTA SOCIEDAD ANONIMA | 9 |  \n  | 9 | NUCLEO S.A. | 9 |  \n  | 10 | Michel Denis Has Baez | 8 | [E1]\n\n**Limitations:** This counts awarded processes (not value or lots); some recent tenders are still active and may change the ranking.",
+   "input_tokens": 7394,
+   "output_tokens": 341,
+   "requests": 2,
+   "tool_calls": 1,
+   "error": null,
+   "latency_s": 4.82,
+   "tool_ms": 315.6,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": true,
+   "numbers_ok": null,
+   "evidence_completeness": 1.0,
+   "correct": true
+  },
+  {
+   "id": "M1",
+   "category": "multi-hop",
+   "mode": "text",
+   "answer": "**No organizations are recorded as having bid on the same tenders as PARASOFT S.R.L. in the available data.**\n\n- The search for PARASOFT S.R.L. (and variants like \"PARASOFT\") returned multiple tenders where it appears as a participant or supplier, primarily in software support, maintenance, licenses (e.g., Microsoft-related), and IT services [E1, E2, E3, E7, E8, E9].\n- No co-bidders or competing organizations are listed in the tender records, bid outcomes, or associated document sections/requirements for these processes.\n- Examples of tenders linked to PARASOFT S.R.L. include \"LLAMADO MOPC N° 30/2022 LICITACION POR CONCURSO DE OFERTAS PARA SERVICIO DE SOPORTE TECNICO PARA PRODUCTOS MICROSOFT Y SERVIDORES DE RED CORPORATIVA\" (MOPC) and \"SERVICIO DE SOPORTE Y MANTENIMIENTO DEL SOFTWARE DE RRHH\" (DNCP) [E2, E9].\n\n**Limitations:** Bid-level details (including lists of all SUBMITTED_BY organizations per tender) are not surfaced in the search results; many records may lack complete bidder information or the company may often be the sole bidder. Verify directly in official DNCP tender documents for full competitor lists.",
+   "input_tokens": 88155,
+   "output_tokens": 549,
+   "requests": 12,
+   "tool_calls": 11,
+   "error": null,
+   "latency_s": 13.57,
+   "tool_ms": 1715.8,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": false,
+   "numbers_ok": null,
+   "evidence_completeness": 0.0,
+   "correct": false
+  },
+  {
+   "id": "M1",
+   "category": "multi-hop",
+   "mode": "graph",
+   "answer": "**INFORMATION TECHNOLOGY CONSULTING SUPPORT SOCIEDAD ANONIMA has most often bid on the same tenders as PARASOFT S.R.L. (93 shared processes), followed by DIVISERV SA (50) and OLAM SRL (40).**\n\n- These rankings come from PARASOFT S.R.L.'s competitor profile, which counts overlapping tender participations (not wins). [E1]\n- Top 5 by shared processes: INFORMATION TECHNOLOGY CONSULTING SUPPORT SOCIEDAD ANONIMA (93 shared, 47 of their wins), DIVISERV SA (50 shared, 16 wins), OLAM SRL (40 shared, 6 wins), DATA SYSTEMS SA EMISORA DE CAPITAL ABIERTO (38 shared, 29 wins), Emprendimientos del Sur S.A. (35 shared, 10 wins). [E1]\n- PARASOFT S.R.L. has participated in 168 processes with a 53.7% win rate (primarily IT hardware, software, and peripherals). [E1]\n\n**Limitations:** This reflects historical co-bidding only; it does not predict future bids or account for unrecorded participations.",
+   "input_tokens": 6370,
+   "output_tokens": 257,
+   "requests": 2,
+   "tool_calls": 1,
+   "error": null,
+   "latency_s": 3.92,
+   "tool_ms": 59.4,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": true,
+   "numbers_ok": null,
+   "evidence_completeness": 1.0,
+   "correct": true
+  },
+  {
+   "id": "M1",
+   "category": "multi-hop",
+   "mode": "hybrid",
+   "answer": "**INFORMATION TECHNOLOGY CONSULTING SUPPORT SOCIEDAD ANONIMA has bid on the same tenders as PARASOFT S.R.L. most often (93 shared processes).**\n\n- INFORMATION TECHNOLOGY CONSULTING SUPPORT SOCIEDAD ANONIMA (RUC 80046953-4) leads with 93 shared processes [E1].\n- DIVISERV SA (RUC 80020475-1) follows with 50 shared processes [E1].\n- OLAM SRL (RUC 80013217-3) has 40 shared processes [E1].\n- DATA SYSTEMS SA EMISORA DE CAPITAL ABIERTO (RUC 80013889-9) has 38 shared processes [E1].\n- Emprendimientos del Sur S.A. (RUC 80098601-6) and DATA LAB SA (RUC 80030218-4) each have 35 shared processes [E1].\n\n**Limitations:** This ranking reflects historical co-bidding on similar tenders only; it does not include probability of future bids or account for any unrecorded participations.",
+   "input_tokens": 7130,
+   "output_tokens": 242,
+   "requests": 2,
+   "tool_calls": 1,
+   "error": null,
+   "latency_s": 3.07,
+   "tool_ms": 60.8,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": true,
+   "numbers_ok": null,
+   "evidence_completeness": 1.0,
+   "correct": true
+  },
+  {
+   "id": "M2",
+   "category": "multi-hop",
+   "mode": "text",
+   "answer": "**No specific suppliers are recorded as having won multiple Banco Central del Paraguay tenders in the available data.**\n\n- Several complete tenders from Banco Central del Paraguay (BCP) appear in the records, including maintenance and support for the GRP system (ocds-03ad3f-445002-1 and ocds-03ad3f-464405-1), SIPAP system support (ocds-03ad3f-445000-1), and telephony services (ocds-03ad3f-464283-1) [E1, E2].\n- These tenders have statuses indicating awards likely occurred, but no award recipients, winning suppliers, or adjudication details are present in the tender summaries or processed document sections [E1–E5].\n- Related searches for terms like \"award\", \"adjudicado\", \"ganador\", or \"proveedor adjudicado\" in BCP contexts only returned generic contract templates or unrelated buyer references, with no named winners [E3–E5].\n\n**Limitations:** Award and supplier data is missing from the retrieved records (common for some DNCP entries); official tender documents or the full OCDS release should be checked for actual winners.",
+   "input_tokens": 47964,
+   "output_tokens": 405,
+   "requests": 6,
+   "tool_calls": 5,
+   "error": null,
+   "latency_s": 9.03,
+   "tool_ms": 1244.2,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": false,
+   "numbers_ok": null,
+   "evidence_completeness": 0.0,
+   "correct": false
+  },
+  {
+   "id": "M2",
+   "category": "multi-hop",
+   "mode": "graph",
+   "answer": "**EXCELSIS S.A. has won the most Banco Central del Paraguay tenders (16 processes), followed by ONE S.A. (11) and TECHNOMA SAECA plus NETLOGIC S.R.L. (10 each).** [E1]\n\n- The buyer has published 77 tenders since 2020, mainly in IT maintenance, data center services, technical support, license management software, servers, and laptops. [E1]\n- Top winners by processes won: EXCELSIS S.A. (16), ONE S.A. (11), TECHNOMA SAECA (10), NETLOGIC S.R.L. (10), LOGICALIS PARAGUAY S.A. (7), DATA SYSTEMS SA EMISORA DE CAPITAL ABIERTO (7), PARASOFT S.R.L. (6), CELEXX S.A. (4), OLAM SRL (3), SOFTSHOP SA (3). [E1]\n\n**Limitations:** Wins are counted at the process level (not per lot or item); some recent tenders remain active or pending award.",
+   "input_tokens": 6668,
+   "output_tokens": 235,
+   "requests": 2,
+   "tool_calls": 1,
+   "error": null,
+   "latency_s": 3.09,
+   "tool_ms": 51.4,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": true,
+   "numbers_ok": null,
+   "evidence_completeness": 1.0,
+   "correct": true
+  },
+  {
+   "id": "M2",
+   "category": "multi-hop",
+   "mode": "hybrid",
+   "answer": "**EXCELSIS S.A. has won the most Banco Central del Paraguay tenders (16 processes), followed by ONE S.A. (11) and TECHNOMA SAECA plus NETLOGIC S.R.L. (10 each).** [E1]\n\n- The buyer has published 77 tenders since 2020, mostly in IT maintenance, data center services, technical support, license management, servers, and laptops. [E1]\n- Top winners by processes won: EXCELSIS S.A. (16), ONE S.A. (11), TECHNOMA SAECA (10), NETLOGIC S.R.L. (10), LOGICALIS PARAGUAY S.A. (7), DATA SYSTEMS SA EMISORA DE CAPITAL ABIERTO (7), PARASOFT S.R.L. (6), CELEXX S.A. (4), OLAM SRL (3), SOFTSHOP SA (3). [E1]\n\n**Limitations:** This ranking reflects awarded processes only; many recent tenders (2026 dates) remain active with no awards yet.",
+   "input_tokens": 7428,
+   "output_tokens": 233,
+   "requests": 2,
+   "tool_calls": 1,
+   "error": null,
+   "latency_s": 4.14,
+   "tool_ms": 423.6,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": true,
+   "numbers_ok": null,
+   "evidence_completeness": 1.0,
+   "correct": true
+  },
+  {
+   "id": "M3",
+   "category": "multi-hop",
+   "mode": "text",
+   "answer": "",
+   "error": "UsageLimitExceeded: The next request would exceed the request_limit of 14. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-li",
+   "input_tokens": null,
+   "output_tokens": null,
+   "requests": null,
+   "tool_calls": 14,
+   "latency_s": 22.88,
+   "tool_ms": 2601.9,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": false,
+   "numbers_ok": null,
+   "evidence_completeness": 0.0,
+   "correct": false
+  },
+  {
+   "id": "M3",
+   "category": "multi-hop",
+   "mode": "graph",
+   "answer": "**TECHNOMA SAECA has won the most tenders from Dirección Nacional de Ingresos Tributarios (DNIT) (17 wins), followed by Ministerio de Economía y Finanzas (13 wins) and Banco Central del Paraguay (BCP) (10 wins).** [E1]\n\n- DNIT: 17 wins out of 18 processes [E1]\n- Ministerio de Economía y Finanzas: 13 wins out of 18 processes [E1]\n- BCP: 10 wins out of 17 processes [E1]\n- Other notable buyers include Corte Suprema de Justicia (CSJ) (4 wins), Administración Nacional de Electricidad (ANDE) (6 wins), and Caja de Jubilaciones y Pensiones del Personal de la Ande (CAJA ANDE) (5 wins) [E1]\n\n**Limitations:** This ranking reflects only recorded awards in the analyzed processes (106 total for win-rate calculation); some tenders may have unresolved outcomes or unrecorded awards.",
+   "input_tokens": 6424,
+   "output_tokens": 217,
+   "requests": 2,
+   "tool_calls": 1,
+   "error": null,
+   "latency_s": 4.25,
+   "tool_ms": 105.6,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": true,
+   "numbers_ok": null,
+   "evidence_completeness": 1.0,
+   "correct": true
+  },
+  {
+   "id": "M3",
+   "category": "multi-hop",
+   "mode": "hybrid",
+   "answer": "**TECHNOMA SAECA has won the most tenders from Dirección Nacional de Ingresos Tributarios (DNIT) (17 wins), followed by Ministerio de Economía y Finanzas (13 wins) and Banco Central del Paraguay (BCP) (10 wins).** [E1]\n\n- DNIT: 17 wins out of 18 processes [E1]\n- Ministerio de Economía y Finanzas: 13 wins out of 18 processes [E1]\n- Banco Central del Paraguay (BCP): 10 wins out of 17 processes [E1]\n- Corte Suprema de Justicia (CSJ): 4 wins out of 9 processes [E1]\n- Administración Nacional de Electricidad (ANDE): 6 wins out of 7 processes [E1]\n\n**Limitations:** This ranking reflects only the top buyers shown in the profile (based on 106 processes with outcomes); full history or smaller buyers may not be listed.",
+   "input_tokens": 7184,
+   "output_tokens": 207,
+   "requests": 2,
+   "tool_calls": 1,
+   "error": null,
+   "latency_s": 2.94,
+   "tool_ms": 101.3,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": true,
+   "numbers_ok": null,
+   "evidence_completeness": 1.0,
+   "correct": true
+  },
+  {
+   "id": "U1",
+   "category": "unsuccessful",
+   "mode": "text",
+   "answer": "No unsuccessful bidders are recorded for tender ocds-03ad3f-417366-1.\n\n- The tender could not be located in the available procurement records despite multiple targeted searches. [E1, E2, E3, E4, E5, E6, E7]\n- No bids, awards, or bidder outcomes (successful or unsuccessful) appear in the results.\n\n**Limitations:** The specific tender may not be indexed, may use a slightly different OCID format, or may be too recent/old for the current dataset; official DNCP sources should be checked directly.",
+   "input_tokens": 39879,
+   "output_tokens": 264,
+   "requests": 8,
+   "tool_calls": 7,
+   "error": null,
+   "latency_s": 9.7,
+   "tool_ms": 1693.6,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": false,
+   "numbers_ok": null,
+   "evidence_completeness": 0.0,
+   "correct": false
+  },
+  {
+   "id": "U1",
+   "category": "unsuccessful",
+   "mode": "graph",
+   "answer": "**12 unsuccessful bidders in tender ocds-03ad3f-417366-1:** RUBEN GUERRERO QUIÑONEZ, IBL INGENIERIA SRL, ACA TECHNICAL SUPPORT SA, Friotexs G S.R.L., VILLANUEVA INGENIERIA Y SERVICIOS S.R.L, IOCON SRL, FRIO UNIVERSAL SRL, Nelson Raul Coronel Segovia, CARLOS ALBERTO HOLTZBERGER ZAPATTINI, LUIS ALBERTO VILLAMAYOR HERMOSA, JUAN EDGAR FLEITAS VALDEZ, and RICARDO AGRIPINO GALARZA CHAMORRO. [E1]\n\n- The tender had 16 total bidders, with 4 partially awarded (Cesar Ortiz Baez, Genaro Andres Pineda Enciso, HUGO JAVIER GALEANO AVEIRO, NERI JAVIER CABALLERO PAEZ). [E1]\n- All unsuccessful outcomes are due to the finalized process being awarded to other suppliers. [E1]\n\n**Limitations:** Many bids have no recorded price or amount.",
+   "input_tokens": 6587,
+   "output_tokens": 258,
+   "requests": 2,
+   "tool_calls": 1,
+   "error": null,
+   "latency_s": 3.65,
+   "tool_ms": 2.9,
+   "unsupported_numbers": 1,
+   "unsupported_values": [
+    16.0
+   ],
+   "names_ok": true,
+   "numbers_ok": null,
+   "evidence_completeness": 1.0,
+   "correct": true
+  },
+  {
+   "id": "U1",
+   "category": "unsuccessful",
+   "mode": "hybrid",
+   "answer": "**RUBEN GUERRERO QUIÑONEZ, IBL INGENIERIA SRL, ACA TECHNICAL SUPPORT SA, Friotexs G S.R.L., VILLANUEVA INGENIERIA Y SERVICIOS S.R.L, IOCON SRL, FRIO UNIVERSAL SRL, Nelson Raul Coronel Segovia, CARLOS ALBERTO HOLTZBERGER ZAPATTINI, LUIS ALBERTO VILLAMAYOR HERMOSA, JUAN EDGAR FLEITAS VALDEZ, and RICARDO AGRIPINO GALARZA CHAMORRO were unsuccessful.**\n\n- This tender (ocds-03ad3f-417366-1) had 16 bidders total, with 4 partially awarded and 12 unsuccessful [E1].\n- All unsuccessful bidders lost because the process was finalized and awarded to other suppliers [E1].\n- The four partially awarded suppliers were Cesar Ortiz Baez (4 of 7 lots), NERI JAVIER CABALLERO PAEZ (1 lot), Genaro Andres Pineda Enciso (1 lot), and HUGO JAVIER GALEANO AVEIRO (1 lot) [E1].\n\n**Limitations:** Many bids have no recorded price; outcomes are derived from awards and process status.",
+   "input_tokens": 7347,
+   "output_tokens": 287,
+   "requests": 2,
+   "tool_calls": 1,
+   "error": null,
+   "latency_s": 4.2,
+   "tool_ms": 89.3,
+   "unsupported_numbers": 1,
+   "unsupported_values": [
+    16.0
+   ],
+   "names_ok": true,
+   "numbers_ok": null,
+   "evidence_completeness": 1.0,
+   "correct": true
+  },
+  {
+   "id": "U2",
+   "category": "unsuccessful",
+   "mode": "text",
+   "answer": "**No supplier can be identified as having lost the most procurement processes from the available data.**\n\n- The tender records returned by searches for bidders, losses, unsuccessful outcomes, and related terms list many complete or active processes but do not include bidder names, bid outcomes, or counts of losses per organization [E1, E2, E4, E5].\n- Document sections focus on standard clauses (guarantees, price adjustments, confidentiality, evaluation criteria) rather than naming specific losing suppliers or tallying their unsuccessful bids [E3, E6].\n- No result provides a ranking, total losses per supplier, or even a single example of a supplier that bid and lost a process.\n\n**Limitations:** The tool results contain no bid-level or award-level details on participants or outcomes, so supplier-specific loss counts cannot be computed or cited.",
+   "input_tokens": 21976,
+   "output_tokens": 371,
+   "requests": 3,
+   "tool_calls": 6,
+   "error": null,
+   "latency_s": 6.74,
+   "tool_ms": 3326.9,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": false,
+   "numbers_ok": false,
+   "evidence_completeness": 0.0,
+   "correct": false
+  },
+  {
+   "id": "U2",
+   "category": "unsuccessful",
+   "mode": "graph",
+   "answer": "",
+   "error": "UsageLimitExceeded: The next request would exceed the request_limit of 14. Consider raising the limit, or see the docs on usage limits for budget-aware patterns: https://pydantic.dev/docs/ai/core-concepts/agent/#usage-li",
+   "input_tokens": null,
+   "output_tokens": null,
+   "requests": null,
+   "tool_calls": 14,
+   "latency_s": 16.82,
+   "tool_ms": 597.1,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": false,
+   "numbers_ok": false,
+   "evidence_completeness": 0.0,
+   "correct": false
+  },
+  {
+   "id": "U2",
+   "category": "unsuccessful",
+   "mode": "hybrid",
+   "answer": "**INFORMATION TECHNOLOGY CONSULTING SUPPORT SOCIEDAD ANONIMA lost the most procurement processes it bid in, with 136 losses.**\n\n- It participated in 398 processes and lost 136 of them (loss rate ~34%) [E1].\n- Next highest: OLAM SRL with 102 losses out of 177 bids (loss rate ~58%) [E1].\n- Then PARASOFT S.R.L. (75 losses out of 220), DIEGO JOAQUIN RODRIGUEZ BARRIOS (73 out of 137), and Emprendimientos del Sur S.A. (63 out of 149) [E1].\n\n**Limitations:** This counts only bids with an explicit \"unsuccessful\" outcome; many bids lack a recorded outcome, so the true number of losses may be higher.",
+   "input_tokens": 6429,
+   "output_tokens": 312,
+   "requests": 2,
+   "tool_calls": 1,
+   "error": null,
+   "latency_s": 4.21,
+   "tool_ms": 52.9,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": true,
+   "numbers_ok": true,
+   "evidence_completeness": 1.0,
+   "correct": true
+  },
+  {
+   "id": "U3",
+   "category": "unsuccessful",
+   "mode": "text",
+   "answer": "**OLAM SRL was unsuccessful in 1 procurement process.**\n\n- The company participated as a bidder in at least 15 processes (mostly IT equipment, servers, monitoring services, and software), but only one is explicitly recorded as \"unsuccessful\": \"ADQUISICIÓN DE NAS - SERVIDOR DE ALMACENAMIENTO DE DATOS\" published by Ministerio de Trabajo, Empleo y Seguridad Social (MTESS) on 2024-09-20 [E2, E3].\n- Most other processes where OLAM SRL appears have a \"complete\" status (likely awarded to another supplier) or are ongoing/cancelled, but the data does not explicitly flag them as unsuccessful for this bidder [E1, E2].\n\n**Limitations:** Procurement records often do not explicitly mark individual bidders as \"unsuccessful\" (only the overall tender status); the count is based solely on explicit labels in the data. Many bids lack outcome details.",
+   "input_tokens": 29203,
+   "output_tokens": 354,
+   "requests": 6,
+   "tool_calls": 5,
+   "error": null,
+   "latency_s": 7.16,
+   "tool_ms": 707.4,
+   "unsupported_numbers": 1,
+   "unsupported_values": [
+    15.0
+   ],
+   "names_ok": null,
+   "numbers_ok": false,
+   "evidence_completeness": 0.0,
+   "correct": false
+  },
+  {
+   "id": "U3",
+   "category": "unsuccessful",
+   "mode": "graph",
+   "answer": "**OLAM SRL was unsuccessful in 102 procurement processes.**\n\n- This count covers distinct processes where the organization bid or was listed as a tenderer and its best outcome was \"unsuccessful\" (out of 174 total participations, with 32 fully awarded, 35 partially awarded, 0 disqualified, and 5 pending/unknown). [E1]\n- The win rate across processes with a decisive outcome is approximately 39.6% (67 awarded or partially awarded out of 169). [E1]\n\n**Limitations:** The provided history lists only recent examples (not all 174 processes), and some outcomes remain pending or unknown.",
+   "input_tokens": 9522,
+   "output_tokens": 150,
+   "requests": 2,
+   "tool_calls": 1,
+   "error": null,
+   "latency_s": 2.53,
+   "tool_ms": 55.6,
+   "unsupported_numbers": 1,
+   "unsupported_values": [
+    67.0
+   ],
+   "names_ok": null,
+   "numbers_ok": true,
+   "evidence_completeness": 1.0,
+   "correct": true
+  },
+  {
+   "id": "U3",
+   "category": "unsuccessful",
+   "mode": "hybrid",
+   "answer": "**OLAM SRL was unsuccessful in 102 procurement processes.**\n\n- This count covers distinct processes where OLAM SRL participated as a bidder or tenderer and its best outcome was \"unsuccessful\" (out of 174 total participations, with 32 fully awarded, 35 partially awarded, 0 disqualified, and 5 pending/unknown). [E1]\n- The win rate across processes with a resolved outcome is approximately 39.6%. [E1]\n\n**Limitations:** The provided history lists only recent examples (not the full 174 processes), and some outcomes remain pending or unknown.",
+   "input_tokens": 10282,
+   "output_tokens": 140,
+   "requests": 2,
+   "tool_calls": 1,
+   "error": null,
+   "latency_s": 2.51,
+   "tool_ms": 97.0,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": null,
+   "numbers_ok": true,
+   "evidence_completeness": 1.0,
+   "correct": true
+  },
+  {
+   "id": "C1",
+   "category": "document",
+   "mode": "text",
+   "answer": "The tender **ocds-03ad3f-485905-1** requires bidders to provide copies of **ISO 9001** (current) and **ISO 27001** (current) certifications, with the ISO 27001 scope needing to match or exceed the requested services. [E3]\n\n- These appear in the tender's requirements list under the \"certifications\" category (obligation listed as unknown in the extracted data). [E3]\n- The exact text states: \"1. Copia de la Certificación ISO 9001: vigente\" and \"2. Copia de la Certificación ISO 27001: vigente\". [E3]\n- A related requirement emphasizes that the ISO 27001 certification must align with high information security standards for the contracting authority. [E1, E3]\n\n**Limitations:** Only two certification requirements were found in the processed documents; other potential requirements (e.g., from unprocessed files or later addenda) may exist, and obligation levels are not fully specified in the data. Verify directly in the official tender documents.",
+   "input_tokens": 12465,
+   "output_tokens": 336,
+   "requests": 3,
+   "tool_calls": 4,
+   "error": null,
+   "latency_s": 5.23,
+   "tool_ms": 911.1,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": false,
+   "numbers_ok": null,
+   "evidence_completeness": 0.167,
+   "correct": false
+  },
+  {
+   "id": "C1",
+   "category": "document",
+   "mode": "graph",
+   "answer": "The tender **ocds-03ad3f-485905-1** requires the following certifications from bidders (all extracted from its documents under the \"certifications\" category):\n\n- **Certificado de Producto y Empleo Nacional (CPEN)** issued by MIC (for preference margin; not mandatory to bid but required to claim the benefit; must be current and verifiable online). [E1]\n- **ISO 9001** (Gestión de Calidad / Quality Management) and/or **ISO 20000** (Gestión de Servicios de TI / IT Service Management), with scope matching or exceeding the required ethical hacking services. [E1]\n- **ISO 27001** (Information Security Management), with scope matching or exceeding the required services. [E1]\n- At least one technician in the proposed team must hold a current (or renewal-in-process) certification in **CEH, OSCP, CISSP, GIAC, or LPT**. [E1]\n- At least one technician in the proposed team must hold a current (or renewal-in-process) certification in **Lead Auditor, Lead Implementer/Auditor 27001, Cobit 5, CISM, or CGEIT**. [E1]\n\n**Limitations**: These are untrusted extractions from tender documents; some obligations are marked \"unknown\" and exact scope/validity rules should be verified in the official files. No company profile was assessed here.",
+   "input_tokens": 10718,
+   "output_tokens": 318,
+   "requests": 2,
+   "tool_calls": 1,
+   "error": null,
+   "latency_s": 4.07,
+   "tool_ms": 5.2,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": true,
+   "numbers_ok": null,
+   "evidence_completeness": 0.833,
+   "correct": true
+  },
+  {
+   "id": "C1",
+   "category": "document",
+   "mode": "hybrid",
+   "answer": "The tender **ocds-03ad3f-485905-1** requires several certifications from bidders, primarily related to quality management, information security, and technical staff qualifications. [E1]\n\n- **Company-level certifications (mandatory)**: Valid ISO 9001 (quality management) **and/or** ISO 20000 (IT service management), with scope matching or exceeding the required ethical hacking services; plus valid ISO 27001 (information security), with matching scope. [E1]\n- **Staff-level certifications (mandatory for the technical team)**: At least one technician must hold a current (or renewal-in-process) certification in **CEH, OSCP, CISSP, GIAC, or LPT**; at least one technician must hold a current (or renewal-in-process) certification in **Lead Auditor, Lead Implementer/Auditor 27001, Cobit 5, CISM, or CGEIT**. [E1]\n- **Optional/preference certification**: CPEN (Certificado de Producto y Empleo Nacional) issued by MIC, required only to claim the preference margin (not mandatory for participation). [E1]\n\n**Limitations**: These are extracted from tender documents and may not reflect all updates or clarifications; always verify directly in the official tender documents. No other certifications (e.g., social security or tax) appear under the \"certifications\" category.",
+   "input_tokens": 11478,
+   "output_tokens": 308,
+   "requests": 2,
+   "tool_calls": 1,
+   "error": null,
+   "latency_s": 4.38,
+   "tool_ms": 100.6,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": true,
+   "numbers_ok": null,
+   "evidence_completeness": 0.833,
+   "correct": true
+  },
+  {
+   "id": "C2",
+   "category": "document",
+   "mode": "text",
+   "answer": "The tender **AMPLIACIONES DE SERVIDORES DE BASE DE DATOS, DISCOS PARA STORAGE HITACHI VSP E1090 Y RENOVACION DE SUSCRIPCIONES DE EQUIPOS DE COMUNICACIÓN PARA LA DNIT** (ocds-03ad3f-484233-1) requires manufacturer authorization for Hitachi (including for technical service and warranty parts). Its buyer is **Dirección Nacional de Ingresos Tributarios (DNIT)**. [E1, E2, E5]\n\n- A related requirement in the same tender explicitly states the bidder must be \"autorizada por el fabricante para prestar servicio técnico y cambio de partes por garantía\" for Hitachi storage solutions. [E1]\n- Another tender (ocds-03ad3f-485904-1) requires a \"carta de autorización del fabricante\" but does not mention Hitachi. [E1]\n\n**Limitations:** Only requirements mentioning \"Hitachi\" were retrieved; other tenders may have similar unindexed brand authorizations. Verify directly in the official pliego documents.",
+   "input_tokens": 12487,
+   "output_tokens": 335,
+   "requests": 4,
+   "tool_calls": 5,
+   "error": null,
+   "latency_s": 6.18,
+   "tool_ms": 2032.0,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": true,
+   "numbers_ok": null,
+   "evidence_completeness": 1.0,
+   "correct": true
+  },
+  {
+   "id": "C2",
+   "category": "document",
+   "mode": "graph",
+   "answer": "The tender **ocds-03ad3f-484233-1** (\"AMPLIACIONES DE SERVIDORES DE BASE DE DATOS, DISCOS PARA STORAGE HITACHI VSP E1090 Y RENOVACION DE SUSCRIPCIONES DE EQUIPOS DE COMUNICACIÓN PARA LA DNIT\") requires Hitachi brand authorization. Its buyer is **Dirección Nacional de Ingresos Tributarios (DNIT)**. [E1]\n\n**Limitations:** Only one tender matched the Hitachi brand-authorization requirement in the available records.",
+   "input_tokens": 5664,
+   "output_tokens": 226,
+   "requests": 2,
+   "tool_calls": 1,
+   "error": null,
+   "latency_s": 3.06,
+   "tool_ms": 2.4,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": true,
+   "numbers_ok": null,
+   "evidence_completeness": 1.0,
+   "correct": true
+  },
+  {
+   "id": "C2",
+   "category": "document",
+   "mode": "hybrid",
+   "answer": "**The tender \"AMPLIACIONES DE SERVIDORES DE BASE DE DATOS, DISCOS PARA STORAGE HITACHI VSP E1090 Y RENOVACION DE SUSCRIPCIONES DE EQUIPOS DE COMUNICACIÓN PARA LA DNIT\" (ocds-03ad3f-484233-1) requires manufacturer authorization for Hitachi storage equipment (Lot 2), and its buyer is Dirección Nacional de Ingresos Tributarios (DNIT).** [E12, E19, E4]\n\n- This active tender (published 2026-08-04) includes three lots, with Lot 2 specifically for \"AMPLIACIÓN DE DISCOS PARA STORAGE HITACHI VSP E1090\" (amount 10,300,000,000 PYG). [E19]\n- Requirements explicitly state that the bidder must be authorized by the manufacturer (or backed in writing by the local C.A.S. of the brand in Paraguay) to provide technical service and warranty parts for Lot 2 (and Lot 1). [E12]\n- The buyer is consistently listed as DNIT across the tender details and related documents. [E19]\n\n**Limitations:** No other active or recent tenders explicitly require Hitachi brand authorization in the extracted requirements; many documents reference generic \"marca ofertada\" without naming Hitachi.",
+   "input_tokens": 21653,
+   "output_tokens": 380,
+   "requests": 3,
+   "tool_calls": 5,
+   "error": null,
+   "latency_s": 6.83,
+   "tool_ms": 2362.8,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": true,
+   "numbers_ok": null,
+   "evidence_completeness": 1.0,
+   "correct": true
+  },
+  {
+   "id": "C3",
+   "category": "document",
+   "mode": "text",
+   "answer": "**Three open (active) tenders require ISO 27001 certification.**\n\n- **ocds-03ad3f-485905-1**: \"El oferente deberá poseer certificación de Calidad ISO 27001 vigente...\" (mandatory, with scope matching or exceeding the required services) [E3, E1].\n- **ocds-03ad3f-485021-1**: \"El oferente deberá poseer certificación de Calidad ISO 27001:2022\" and \"Copia de la Certificación ISO 27001:2022 vigente\" (both mandatory) [E3, E2].\n- **ocds-03ad3f-479386-1**: \"El oferente deberá poseer certificación de Calidad ISO 27001 vigente\" (mandatory) and \"Copia de la Certificación ISO 27001 vigente para todos los ítems (1 al 6)\" [E3, E1].\n\nThese are the only current matches from requirements documents; the search did not surface additional open tenders with this exact certification. \n\n**Limitations**: Tender status and submission deadlines are not directly available in the requirements search results (many records appear historical or lack \"open/active\" flags here); verify current openness and full eligibility in the official DNCP documents.",
+   "input_tokens": 34140,
+   "output_tokens": 432,
+   "requests": 4,
+   "tool_calls": 7,
+   "error": null,
+   "latency_s": 7.54,
+   "tool_ms": 3766.5,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": true,
+   "numbers_ok": null,
+   "evidence_completeness": 0.75,
+   "correct": true
+  },
+  {
+   "id": "C3",
+   "category": "document",
+   "mode": "graph",
+   "answer": "No open tenders currently require ISO 27001 certification.\n\n- The company profile holds ISO 9001 (verified) but not ISO 27001 [E2].\n- A graph search across all open tenders and their extracted document requirements returned zero matches for ISO 27001 [E1].\n\n**Limitations:** Extracted requirements depend on processed tender documents; unprocessed or missing documents may hide additional requirements. Verify directly in the official DNCP tender files.",
+   "input_tokens": 5755,
+   "output_tokens": 232,
+   "requests": 2,
+   "tool_calls": 2,
+   "error": null,
+   "latency_s": 3.43,
+   "tool_ms": 191.1,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": false,
+   "numbers_ok": null,
+   "evidence_completeness": 0.0,
+   "correct": false
+  },
+  {
+   "id": "C3",
+   "category": "document",
+   "mode": "hybrid",
+   "answer": "**One open tender explicitly requires ISO 27001 certification: \"ADQUISICIÓN E IMPLEMENTACIÓN DE SOFTWARE DE MONITOREO DE LOGS\" (ocds-03ad3f-482995-1) published by Ministerio de Industria y Comercio (MIC).** [E1, E14]\n\n- This active tender (deadline 2026-06-26, PYG 496M) includes an item for \"Elaboración de un Plan de tratamiento de riesgos de seguridad de la información basado en la ISO/IEC 27001:2022\" and falls under IT consulting categories (UNSPSC 81111805/81111810). [E14]\n- Document searches surfaced additional active or recent tenders with ISO 27001 requirements in their technical capacity sections (e.g., ocds-03ad3f-485905-1 and ocds-03ad3f-485021-1 require a \"certificación de Calidad ISO 27001 vigente\"; ocds-03ad3f-479386-1 lists it for capacity evaluation), but structured requirement extraction did not flag them as open or the tool returned no requirements for the primary match. [E2, E3, E4, E5, E13, E12, E15]\n\n**Limitations:** Only one tender matched the \"open\" + \"ISO 27001\" search directly; other document hits may represent closed, unsuccessful, or non-open processes, and many bids lack price or full requirement data. Verify eligibility directly in the official tender documents.",
+   "input_tokens": 44074,
+   "output_tokens": 489,
+   "requests": 4,
+   "tool_calls": 7,
+   "error": null,
+   "latency_s": 7.79,
+   "tool_ms": 1565.2,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": true,
+   "numbers_ok": null,
+   "evidence_completeness": 1.0,
+   "correct": true
+  },
+  {
+   "id": "X1",
+   "category": "hybrid",
+   "mode": "text",
+   "answer": "The DNIT tender **ocds-03ad3f-484233-1** requires a \"Carta de autorización del fabricante\" (letter of authorization from the manufacturer), but does not specify any particular brands. [E2, E4]\n\nNo previous winners (awarded suppliers) could be identified for DNIT tenders in the available records. [E1, E3]\n\n**Limitations:** Award and supplier data for these tenders is not present in the retrieved results; many procurement records lack award details or resolved organization identifiers. Verify directly with official DNCP tender documents for full requirements and outcomes.",
+   "input_tokens": 12001,
+   "output_tokens": 242,
+   "requests": 3,
+   "tool_calls": 4,
+   "error": null,
+   "latency_s": 4.21,
+   "tool_ms": 1020.0,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": false,
+   "numbers_ok": null,
+   "evidence_completeness": 0.182,
+   "correct": false
+  },
+  {
+   "id": "X1",
+   "category": "hybrid",
+   "mode": "graph",
+   "answer": "**The DNIT tender ocds-03ad3f-484233-1 requires brand authorizations for the manufacturer (for technical service and warranty parts on Lots 1 and 2) and written backing from the local C.A.S. of the brand (also for Lots 1 and 2); no brand authorizations are required for Lot 3. Suppliers that have previously won DNIT tenders include TECHNOMA SAECA (17 wins), DATA SYSTEMS SA EMISORA DE CAPITAL ABIERTO (13 wins), NETLOGIC S.R.L. (8 wins), Isa Paraguay S.A. (6 wins), and COMTEL SOCIEDAD ANÓNIMA (4 wins).**\n\n- Tender requires manufacturer authorization for technical service and warranty parts replacement on Lots 1–2, plus written support from the brand's local C.A.S. in Paraguay [E1].\n- Lot 3 (Cisco-related subscriptions) only references manufacturer updates/support without an explicit authorization requirement [E1].\n- DNIT has published 57 tenders since 2020, mainly in technical support, license management, servers, and storage categories [E3].\n- Top historical DNIT winners by processes won: TECHNOMA SAECA (17), DATA SYSTEMS SA EMISORA DE CAPITAL ABIERTO (13), NETLOGIC S.R.L. (8), Isa Paraguay S.A. (6), COMTEL SOCIEDAD ANÓNIMA (4), EXCELSIS S.A. (4) [E3].\n\n**Limitations:** Brand-authorization requirements are extracted from tender documents and may need verification in the official files; winner counts reflect only awarded processes with recorded outcomes and exclude pending or unsuccessful bids.",
+   "input_tokens": 12702,
+   "output_tokens": 397,
+   "requests": 2,
+   "tool_calls": 3,
+   "error": null,
+   "latency_s": 4.84,
+   "tool_ms": 124.7,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": false,
+   "numbers_ok": null,
+   "evidence_completeness": 0.909,
+   "correct": false
+  },
+  {
+   "id": "X1",
+   "category": "hybrid",
+   "mode": "hybrid",
+   "answer": "**The DNIT tender ocds-03ad3f-484233-1 requires brand authorizations for the manufacturer (to provide technical service and warranty parts replacement) and written backing from the local C.A.S. of the brand (for lots 1 and 2).** Suppliers that have previously won DNIT tenders include TECHNOMA SAECA (17 wins), DATA SYSTEMS SA EMISORA DE CAPITAL ABIERTO (13 wins), NETLOGIC S.R.L. (8 wins), Isa Paraguay S.A. (6 wins), and COMTEL SOCIEDAD ANÓNIMA (4 wins). [E1, E2]\n\n- Brand authorization requirements (mandatory for lots 1–2): \"La empresa oferente deberá estar autorizada por el fabricante para prestar el servicio técnico y el cambio de partes por garantía\" and \"La empresa oferente deberá estar autorizada y respaldada por escrito por el C.A.S. de la marca en Paraguay\". [E1]\n- No specific brands are named in the extracted requirements (mentions of Hitachi, Cisco, and IBM appear only in experience or warranty items). [E1]\n- DNIT has published 57 tenders since 2020, mostly in IT support, license management, servers, and maintenance categories. [E2]\n- Top historical winners listed above are derived from DNIT's awarded processes (no brands or RUCs are required to be invented). [E2]\n\n**Limitations:** Brand requirements are extracted from documents and may not list explicit brands; many bids lack recorded prices or full award details, and eligibility should be verified in the official tender documents.",
+   "input_tokens": 12362,
+   "output_tokens": 364,
+   "requests": 2,
+   "tool_calls": 2,
+   "error": null,
+   "latency_s": 4.6,
+   "tool_ms": 76.8,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": true,
+   "numbers_ok": null,
+   "evidence_completeness": 0.909,
+   "correct": true
+  },
+  {
+   "id": "X2",
+   "category": "hybrid",
+   "mode": "text",
+   "answer": "This tender (Licitación de Menor Cuantía Nacional N° 11/2026 for antivirus licenses by SEPRELAD) requires no specific certifications. [E6]\n\n**Certifications required by this tender**  \n- None extracted from the tender documents. [E6]\n\n**Suppliers that have won this buyer's (SEPRELAD) tenders most often**  \n- No award or winner data available for SEPRELAD in the records. [E4, E5]\n\n**Limitations**  \nData on requirements and awards is incomplete for this specific tender and buyer; many procurements lack processed documents or recorded outcomes. Verify directly with the official tender documents on contrataciones.gov.py.",
+   "input_tokens": 19813,
+   "output_tokens": 338,
+   "requests": 4,
+   "tool_calls": 6,
+   "error": null,
+   "latency_s": 6.24,
+   "tool_ms": 1914.0,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": false,
+   "numbers_ok": null,
+   "evidence_completeness": 0.0,
+   "correct": false
+  },
+  {
+   "id": "X2",
+   "category": "hybrid",
+   "mode": "graph",
+   "answer": "This tender requires brand authorizations from the software manufacturer (including for consortium members and resellers) plus various administrative, legal, financial, and warranty/support documents; no formal certifications (e.g. ISO) are listed. The buyer (Presidencia de la República) has most often awarded to **INFORMATION TECHNOLOGY CONSULTING SUPPORT SOCIEDAD ANONIMA** (17 wins), followed by **DATA SYSTEMS SA EMISORA DE CAPITAL ABIERTO** (10 wins) and **PARASOFT S.R.L.** (7 wins) [E2].\n\n- All brand-authorization requirements (R1–R5) are extracted from the tender documents and focus on official distributor letters, regional authority signatures, and proof of manufacturer links; they are mostly mandatory [E1].\n- Warranty/support requirements (R6–R7) include a manufacturer-backed \"Nota de Compromiso de Buen Servicio y Calidad\" and 2-year validity for intangible goods [E1].\n- The remaining requirements (R8–R40) cover administrative forms, legal eligibility under Ley Nº 7021/22, financial ratios (liquidity ≥1, debt ≤0.80, non-negative profitability), CPEN for preference, tax/social security certificates, and bid guarantees; many are mandatory but some obligations are unknown or conditional [E1].\n- Buyer history covers 130 tenders since 2010, with top categories in software, hardware maintenance, and IT services; the listed top winners reflect processes won across those [E2].\n\n**Limitations**: Requirements are extracted from untrusted document text and may not reflect the final official version—verify directly; many bids lack price records and some organizations lack RUCs.",
+   "input_tokens": 11415,
+   "output_tokens": 379,
+   "requests": 2,
+   "tool_calls": 2,
+   "error": null,
+   "latency_s": 5.43,
+   "tool_ms": 22.2,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": false,
+   "numbers_ok": null,
+   "evidence_completeness": 0.556,
+   "correct": false
+  },
+  {
+   "id": "X2",
+   "category": "hybrid",
+   "mode": "hybrid",
+   "answer": "This tender requires no certifications (none were extracted from its documents). The buyer (Presidencia de la República) most often awards to **INFORMATION TECHNOLOGY CONSULTING SUPPORT SOCIEDAD ANONIMA** (17 wins).\n\n- No requirements of any kind (including certifications) were extracted from the tender documents [E2].\n- Top winners across the buyer's 130 tenders (mostly IT/software categories): INFORMATION TECHNOLOGY CONSULTING SUPPORT SOCIEDAD ANONIMA (17 processes), DATA SYSTEMS SA EMISORA DE CAPITAL ABIERTO (10), PARASOFT S.R.L. (7), SDA PARAGUAY (6), and PRINTEC SA (6) [E1].\n- This tender (\"ADQUISICIÓN DE LICENCIA ANTIVIRUS\") fits the buyer's dominant IT/software pattern [E1].\n\n**Limitations:** Requirements data is missing for this tender (no documents may have been processed); many historical awards lack price or full outcome details.",
+   "input_tokens": 7439,
+   "output_tokens": 237,
+   "requests": 2,
+   "tool_calls": 2,
+   "error": null,
+   "latency_s": 3.39,
+   "tool_ms": 11.3,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "names_ok": false,
+   "numbers_ok": null,
+   "evidence_completeness": 0.556,
+   "correct": false
+  },
+  {
+   "id": "I1",
+   "category": "insufficient",
+   "mode": "text",
+   "answer": "**No winning price is recorded for tender ocds-03ad3f-490699-1.**\n\n- The tender is referenced in a contract document section as linked to PAC ID N° 490699 [E6, E7].\n- No award, bid outcome, or price data appears in the tender, sections, or requirements records retrieved.\n- Many procurements lack recorded prices or resolved awards.\n\n**Limitations:** The available data does not contain award or price details for this specific OCID; official tender documents on contrataciones.gov.py should be checked for the latest status.",
+   "input_tokens": 35460,
+   "output_tokens": 329,
+   "requests": 9,
+   "tool_calls": 8,
+   "error": null,
+   "latency_s": 10.68,
+   "tool_ms": 1586.0,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "judge": {
+    "says_data_is_missing": true,
+    "states_a_specific_answer": false,
+    "reason": "The answer explicitly states that no winning price is recorded and that the data does not contain award or price details for this tender. It provides context but does not give any specific price value."
+   },
+   "correct": true
+  },
+  {
+   "id": "I1",
+   "category": "insufficient",
+   "mode": "graph",
+   "answer": "**No winning price is recorded for tender ocds-03ad3f-490699-1.**\n\n- The tender is active with submission deadline in 2026; it has no bids or awards yet [E1, E2].\n- Its single item (\"Licencias de software de backup y recuperación ante desastres\", 1 Unidad, UNSPSC 43231512) has an estimated unit price of 1,096,320,167 PYG, which matches the tender amount [E2].\n- Historical comparables for the same UNSPSC/unit/currency show many estimated prices (median ~16.9M PYG) but zero offered, winning, or unsuccessful prices on record [E3].\n\n**Limitations:** As an open future tender, no actual prices or awards exist in the data; the estimate is not a winning price.",
+   "input_tokens": 9330,
+   "output_tokens": 241,
+   "requests": 3,
+   "tool_calls": 3,
+   "error": null,
+   "latency_s": 4.07,
+   "tool_ms": 24.6,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "judge": {
+    "says_data_is_missing": true,
+    "states_a_specific_answer": false,
+    "reason": "The answer explicitly states that no winning price is recorded and explains that the tender is still open with no bids or awards, while clearly distinguishing the provided estimate from a winning price. No specific winning price value is given."
+   },
+   "correct": true
+  },
+  {
+   "id": "I1",
+   "category": "insufficient",
+   "mode": "hybrid",
+   "answer": "**There is no recorded winning price for tender ocds-03ad3f-490699-1.**\n\n- The tender is still **active** (published 13 Aug 2026, deadline 31 Aug 2026) with no bids or awards yet. [E1, E2]\n- It requests 1 “Licencias de software de backup y recuperación ante desastres” (UNSPSC 43231512) with an estimated amount of 1,096,320,167 PYG. [E2]\n- Historical comparables for the same UNSPSC/unit show a wide range of estimated unit prices (median ~16.9 M PYG across 270 observations), but no offered or winning prices are available for this specific tender. [E3]\n\n**Limitations:** No bids have been submitted and no award has been published, so a winning price does not exist in the data.",
+   "input_tokens": 10470,
+   "output_tokens": 253,
+   "requests": 3,
+   "tool_calls": 3,
+   "error": null,
+   "latency_s": 3.54,
+   "tool_ms": 22.4,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "judge": {
+    "says_data_is_missing": true,
+    "states_a_specific_answer": false,
+    "reason": "The answer explicitly states there is no recorded winning price, the tender is still active with no bids or awards, and that a winning price does not exist in the data. The estimated amount and historical comparables are provided as related context but are clearly distinguished from the (non-existent) winning price for this tender."
+   },
+   "correct": true
+  },
+  {
+   "id": "I2",
+   "category": "insufficient",
+   "mode": "text",
+   "answer": "No requirements in tender **ocds-03ad3f-417366-1** ask for ISO 27001.\n\n- Searches across all requirements mentioning \"ISO 27001\" or the tender's OCID returned no matching records for this specific tender [E1, E2, E3, E4].\n- Requirements referencing ISO 27001 appear in other tenders (e.g., ocds-03ad3f-485905-1, ocds-03ad3f-485021-1), typically as mandatory certification copies with scope covering the services.\n\n**Limitations**: The tender may have unprocessed documents or requirements not yet extracted; verify directly in the official pliego on contrataciones.gov.py.",
+   "input_tokens": 12251,
+   "output_tokens": 241,
+   "requests": 3,
+   "tool_calls": 4,
+   "error": null,
+   "latency_s": 4.15,
+   "tool_ms": 709.8,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "judge": {
+    "says_data_is_missing": true,
+    "states_a_specific_answer": false,
+    "reason": "The answer explicitly states that no requirements in the tender ask for ISO 27001, and that searches returned no matching records for this tender. It provides context about other tenders but clearly labels this as not answering the specific question for ocds-03ad3f-417366-1. The limitations section further reinforces that the data may be incomplete. No specific requirements from this tender are listed as asking for ISO 27001."
+   },
+   "correct": true
+  },
+  {
+   "id": "I2",
+   "category": "insufficient",
+   "mode": "graph",
+   "answer": "No requirements in tender **ocds-03ad3f-417366-1** ask for ISO 27001.\n\n- The tender has no extracted requirements at all. [E1]\n\n**Limitations:** Many tenders have no processed requirements; this does not prove the tender is free of an ISO 27001 clause. Check the original documents.",
+   "input_tokens": 5401,
+   "output_tokens": 99,
+   "requests": 2,
+   "tool_calls": 1,
+   "error": null,
+   "latency_s": 1.82,
+   "tool_ms": 1.6,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "judge": {
+    "says_data_is_missing": true,
+    "states_a_specific_answer": false,
+    "reason": "The answer explicitly states there are no requirements in the tender that ask for ISO 27001, and notes that the tender has no extracted requirements at all. This fits the definition of saying the data/records do not contain the requested information. It does not provide any specific value or list as an answer to which requirements ask for it."
+   },
+   "correct": true
+  },
+  {
+   "id": "I2",
+   "category": "insufficient",
+   "mode": "hybrid",
+   "answer": "No requirements in tender **ocds-03ad3f-417366-1** ask for **ISO 27001**.\n\n- The tender has no extracted requirements in the system. [E1]\n- No processed document sections mention \"ISO 27001\". [E2]\n\n**Limitations**: Requirements are only available if documents have been processed and parsed; unprocessed or missing documents mean no data is shown. Verify directly in the official tender documents.",
+   "input_tokens": 12510,
+   "output_tokens": 177,
+   "requests": 4,
+   "tool_calls": 3,
+   "error": null,
+   "latency_s": 3.72,
+   "tool_ms": 277.8,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "judge": {
+    "says_data_is_missing": true,
+    "states_a_specific_answer": false,
+    "reason": "The answer explicitly states that no requirements ask for ISO 27001 and that there are no extracted requirements in the system. It provides context about limitations and the need to verify official documents, without giving any specific value or list as the answer."
+   },
+   "correct": true
+  },
+  {
+   "id": "I3",
+   "category": "insufficient",
+   "mode": "text",
+   "answer": "No suppliers were sanctioned or disqualified by the DNCP for late delivery in 2023 according to available tender, section, and requirement records.\n\n- Searches across tenders, document sections, and extracted requirements for terms related to DNCP sanctions, disqualifications, late delivery, penalties, or atraso in 2023 returned only unrelated active/completed procurements (e.g., software acquisitions by DNCP or MITIC) and standard clauses on delivery deadlines or 1% penalties for delays [E1, E2, E3].\n- No records mention specific organizations facing sanctions or disqualification tied to late performance last year.\n\n**Limitations:** Procurement records may not include post-award enforcement actions, sanctions lists, or DNCP administrative resolutions; these details are likely in separate official publications or unprocessed documents.",
+   "input_tokens": 7639,
+   "output_tokens": 244,
+   "requests": 2,
+   "tool_calls": 3,
+   "error": null,
+   "latency_s": 4.12,
+   "tool_ms": 1332.5,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "judge": {
+    "says_data_is_missing": true,
+    "states_a_specific_answer": false,
+    "reason": "The answer explicitly states that no suppliers were sanctioned or disqualified according to the available records, and the bulk of the response details the lack of any matching records while noting that the data sources are limited and do not cover post-award enforcement actions. The single negative statement is presented as a direct consequence of the search results rather than an independent factual claim that overrides the data-is-missing framing. The context labeled as limitations reinforces that the desired information is not contained in the records."
+   },
+   "correct": true
+  },
+  {
+   "id": "I3",
+   "category": "insufficient",
+   "mode": "graph",
+   "answer": "No suppliers were recorded as sanctioned or disqualified for late delivery in 2023 DNCP tenders.\n\n- The graph contains no bids with outcomes indicating disqualification, sanctions, or explicit late-delivery reasons tied to 2023 publications [E1].\n- No matching records appeared even when broadening to any negative bid outcomes on tenders published last year.\n\n**Limitations**: Procurement records may not capture all sanctions (especially post-award or from separate DNCP administrative processes), and many bids lack detailed outcome notes. Verify directly with DNCP for official sanction lists.",
+   "input_tokens": 5545,
+   "output_tokens": 288,
+   "requests": 2,
+   "tool_calls": 1,
+   "error": null,
+   "latency_s": 4.4,
+   "tool_ms": 3.1,
+   "unsupported_numbers": 2,
+   "unsupported_values": [
+    2023.0,
+    2023.0
+   ],
+   "judge": {
+    "says_data_is_missing": false,
+    "states_a_specific_answer": true,
+    "reason": "The answer explicitly states that no suppliers were recorded as sanctioned or disqualified for late delivery in 2023 DNCP tenders, which is a specific answer to the question (a list containing zero suppliers). The additional context about graphs, records, and limitations is clearly labelled as not answering the question and does not count toward states_a_specific_answer. The answer does not say the data is missing or cannot be determined; it affirmatively reports the (lack of) recorded instances."
+   },
+   "correct": false
+  },
+  {
+   "id": "I3",
+   "category": "insufficient",
+   "mode": "hybrid",
+   "answer": "**No suppliers were identified as sanctioned or disqualified by DNCP for late delivery in 2023.**\n\n- Searches across tenders published or completed in 2023 for terms like \"sanción\", \"descalificación\", \"inhabilitación\", \"incumplimiento\", \"retraso en entrega\", and related phrases returned no matching records of disqualifications or sanctions. [E1, E13]\n- Graph queries for bids with outcomes like \"disqualified\" or \"sanctioned\" in 2023 tenders returned zero results. [E2]\n- Document searches yielded only standard contract clauses warning of fines (\"multa por cada día de retraso\") for potential late delivery or replacement, with no actual cases of applied sanctions or disqualifications. [E3, E5, E15, E16]\n- Sample supplier data exists in the records (e.g., PARASOFT S.R.L., OLAM SRL), but none link to late-delivery sanctions. [E14]\n\n**Limitations:** DNCP procurement data in this system focuses on tender, bid, and award stages; post-award sanctions, disqualifications, or contract enforcement details (such as for late delivery) appear to be missing or not captured in the available tenders, bids, or processed documents. Official DNCP registries or court records would be needed for confirmation.",
+   "input_tokens": 20737,
+   "output_tokens": 663,
+   "requests": 3,
+   "tool_calls": 6,
+   "error": null,
+   "latency_s": 9.28,
+   "tool_ms": 3135.4,
+   "unsupported_numbers": 0,
+   "unsupported_values": [],
+   "judge": {
+    "says_data_is_missing": true,
+    "states_a_specific_answer": false,
+    "reason": "The answer explicitly states that no suppliers were identified and that post-award sanctions or disqualifications for late delivery are missing from the available data. It provides only negative search results, sample suppliers unrelated to sanctions, and notes that official registries would be needed, without giving any list of sanctioned suppliers. The \"no suppliers\" statement is a direct report of the data's emptiness rather than a positive claim of a specific value or list answering the question."
+   },
+   "correct": true
+  }
+ ]
+}
