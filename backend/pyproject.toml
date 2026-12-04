@@ -1,7 +1,7 @@
 [project]
 name = "tendergraph"
 version = "0.1.0"
-description = "Add your description here"
+description = "TenderGraph API, ingestion flows and AI analyst"
 authors = [
     { name = "Amp", email = "amp@ampcode.com" }
 ]

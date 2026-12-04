@@ -1,0 +1,36 @@
+# Prefect deployments for the TenderGraph ingestion flows.
+#   prefect server start                         # in one terminal
+#   cd backend && uv run prefect deploy --all --prefect-file ../prefect.yaml
+#   uv run prefect worker start --pool tendergraph
+# The flows also run directly without a server (see Makefile: ingest, documents, embeddings).
+# Each flow writes the RelateDB store; stop the API first, or run the document flow with direct=false and
+# INTERNAL_INGESTION_TOKEN set so it writes through the API.
+name: tendergraph
+prefect-version: 3.9.6
+
+pull:
+  - prefect.deployments.steps.set_working_directory:
+      directory: "{{ $PWD }}"
+
+deployments:
+  - name: historical
+    entrypoint: src/tendergraph/ingestion/flows/historical.py:historical_ingestion
+    parameters:
+      publisher: paraguay_dncp
+      start_year: 2024
+      end_year: 2026
+    work_pool:
+      name: tendergraph
+
+  - name: documents
+    entrypoint: src/tendergraph/ingestion/flows/documents.py:document_ingestion
+    parameters:
+      limit: 30
+      direct: false
+    work_pool:
+      name: tendergraph
+
+  - name: embeddings
+    entrypoint: src/tendergraph/ingestion/flows/embeddings.py:embedding_enrichment
+    work_pool:
+      name: tendergraph

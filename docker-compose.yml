@@ -1,0 +1,24 @@
+# Runs the API and the frontend against the prebuilt demo database in ./data/demo (see README).
+#   docker compose up --build   ->   http://localhost:5173
+services:
+  api:
+    build: ./backend
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATA_DIR: /app/data
+      RELATE_DB_PATH: /app/data/demo/tendergraph.rl
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "8000:8000"
+
+  web:
+    build: ./frontend
+    environment:
+      API_URL: http://api:8000
+    depends_on:
+      - api
+    ports:
+      - "5173:4173"
