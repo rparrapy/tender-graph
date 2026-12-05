@@ -131,13 +131,10 @@ async def neighbors(node_id: str, st: AppState = Depends(get_state), limit: int 
     if label == "Award" and not rel_type:
         await _add_rivals(db, g, rows[0]["n"])
     await asyncio.to_thread(g.enrich, db, True)
-    for n in g.nodes.values():
-        if n["type"] != "Bid":
-            continue
-        if label == "Tender" and n["properties"].get("ocid") == rows[0]["n"].get("ocid"):
-            n["label"] = bid_label(n["properties"])  # every bid here is for this tender
-        elif label == "Organization":
-            n["label"] = f"{bid_label(n['properties'])} · {n['label']}"  # each node is a different tender
+    if label == "Tender":  # every bid here has this tender's title
+        for n in g.nodes.values():
+            if n["type"] == "Bid" and n["properties"].get("ocid") == rows[0]["n"].get("ocid"):
+                n["label"] = bid_label(n["properties"])
     return g.build()
 
 

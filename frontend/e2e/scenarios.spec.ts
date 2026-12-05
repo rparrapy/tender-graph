@@ -60,7 +60,7 @@ test("4. explore the graph and expand a node", async ({ page }) => {
   // NetCorp: one node per tender (the award it won on T1, the bids it lost on T2 and T4), plus the two buyers.
   await expect(count).toContainText("6 of at most");
   await expect(list.getByRole("button", { name: /^Buyer · / })).toHaveCount(2);
-  await list.getByRole("button", { name: "Bid · Lost · Provisión de firewall perimetral" }).click();
+  await list.getByRole("button", { name: "Bid · Provisión de firewall perimetral" }).click();
   const details = page.getByTestId("node-details");
   await expect(details).toContainText("Ministerio de Tecnologías (MITIC)");
   await details.getByRole("button", { name: "Expand neighbors" }).click();
