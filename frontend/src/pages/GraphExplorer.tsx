@@ -14,6 +14,9 @@ const COLS: Record<string, string> = {
 const EMPTY: Graph = { nodes: [], edges: [], truncated: false, highlightedNodeIds: [], evidence_nodes: {} };
 /** A node remembers which expansion brought it in, so that expansion can be collapsed again. */
 type ENode = S["GraphNode"] & { expandedFrom?: string };
+/** A bidder linked to an award only because it competed and won no lot of the tender. */
+const lost = (e: S["GraphEdge"]) => e.label === "COMPETED_FOR"
+  && !["awarded", "partially_awarded"].includes(String(e.properties?.outcome));
 
 function merge(a: Graph, b: Graph, max: number, from?: string): Graph {
   const nodes = new Map(a.nodes.map((n) => [n.id, n]));
@@ -43,6 +46,7 @@ export function GraphExplorerPage() {
   const full = fs.full;
   const [showFilters, setShowFilters] = useState(true);
   const [showDetails, setShowDetails] = useState(true);
+  const [losersHidden, setLosersHidden] = useState<Set<string>>(new Set());
   const expanded = useMemo(() => new Set((graph.nodes as ENode[]).map((n) => n.expandedFrom).filter(Boolean)), [graph]);
   const features = useQuery({ queryKey: ["features"], queryFn: () => api.get<S["Features"]>("/config/features") });
   const schema = useQuery({ queryKey: ["graph-schema"], queryFn: () => api.get<S["GraphSchemaResponse"]>("/graph/schema") });
@@ -86,12 +90,23 @@ export function GraphExplorerPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focus]);
 
-  const types = useMemo(() => [...new Set(graph.nodes.map(kind))].sort(), [graph]);
+  // Awards whose non-winning bidders are hidden: drop bidders whose every edge is such a link to one of them.
+  const shown = useMemo(() => {
+    if (!losersHidden.size) return graph;
+    const touching = new Map<string, S["GraphEdge"][]>();
+    for (const e of graph.edges) for (const id of [e.source, e.target]) touching.set(id, [...(touching.get(id) ?? []), e]);
+    const drop = new Set(graph.nodes.filter((n) => touching.get(n.id)?.every((e) => lost(e) && e.source === n.id
+      && losersHidden.has(e.target))).map((n) => n.id));
+    return { ...graph, nodes: graph.nodes.filter((n) => !drop.has(n.id)),
+      edges: graph.edges.filter((e) => !drop.has(e.source) && !drop.has(e.target)) };
+  }, [graph, losersHidden]);
+  const losers = selected ? graph.edges.filter((e) => lost(e) && e.target === selected.id).length : 0;
+  const types = useMemo(() => [...new Set(shown.nodes.map(kind))].sort(), [shown]);
   const relCounts = useMemo(() => {
     const c: Record<string, number> = {};
-    for (const e of graph.edges) c[e.label] = (c[e.label] ?? 0) + 1;
+    for (const e of shown.edges) c[e.label] = (c[e.label] ?? 0) + 1;
     return c;
-  }, [graph]);
+  }, [shown]);
   const toggle = (t: string) => setHidden((h) => { const n = new Set(h); if (n.has(t)) n.delete(t); else n.add(t); return n; });
 
   return (
@@ -132,7 +147,7 @@ export function GraphExplorerPage() {
               {types.map((t) => (
                 <label key={t} className="flex items-center gap-2 py-0.5">
                   <input type="checkbox" checked={!hidden.has(t)} onChange={() => toggle(t)} />{t}
-                  <span className="fig ml-auto text-xs text-muted">{graph.nodes.filter((n) => kind(n) === t).length}</span>
+                  <span className="fig ml-auto text-xs text-muted">{shown.nodes.filter((n) => kind(n) === t).length}</span>
                 </label>
               ))}
             </fieldset>
@@ -152,7 +167,7 @@ export function GraphExplorerPage() {
                 )}
               </div>
             ) : (
-              <GraphView graph={graph} selected={selected?.id} onSelect={setSelected} hiddenTypes={hidden} showEdgeLabels={labels}
+              <GraphView graph={shown} selected={selected?.id} onSelect={setSelected} hiddenTypes={hidden} showEdgeLabels={labels}
                 height="100%" onExpand={(n) => toggleNode(n.id)} centerOn={focus} toolbar={<>
                   {loading && <span className="text-xs text-muted">Loading…</span>}
                   <FullscreenControls fs={fs} />
@@ -162,7 +177,13 @@ export function GraphExplorerPage() {
           <SidePanel side="right" name="details" open={showDetails} onToggle={() => setShowDetails((v) => !v)}
             className="p-3" testId="graph-details">
             {selected ? <NodeDetails node={selected} onExpand={(n) => expand(n.id)}
-              onCollapse={expanded.has(selected.id) ? (n) => collapse(n.id) : undefined} /> : (
+              onCollapse={expanded.has(selected.id) ? (n) => collapse(n.id) : undefined}
+              extra={losers > 0 && (
+                <button className="btn btn-sm" aria-pressed={losersHidden.has(selected.id)}
+                  onClick={() => setLosersHidden((h) => { const n = new Set(h); if (!n.delete(selected.id)) n.add(selected.id); return n; })}>
+                  {losersHidden.has(selected.id) ? "Show" : "Hide"} {losers} non-winning bidder{losers === 1 ? "" : "s"}
+                </button>
+              )} /> : (
               <div className="space-y-2 text-sm text-muted">
                 <p>Select a node to see its properties and source.</p>
                 {schema.data && <p className="text-xs">{schema.data.labels.length} node types and {schema.data.relationships.length} relationship types in the ontology.</p>}
