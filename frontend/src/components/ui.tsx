@@ -1,6 +1,39 @@
 import { useId, type ReactNode } from "react";
 import { Link } from "react-router";
 
+function Chevron({ dir }: { dir: "left" | "right" }) {
+  return (
+    <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden="true">
+      <path d={dir === "left" ? "M10 3 5 8l5 5" : "M6 3l5 5-5 5"} fill="none" stroke="currentColor" strokeWidth="1.6"
+        strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** Hides or shows a sidebar; the chevron points the way the sidebar moves. */
+export function CollapseHandle({ side, open, name, onToggle, className = "" }: {
+  side: "left" | "right"; open: boolean; name: string; onToggle: () => void; className?: string;
+}) {
+  const label = `${open ? "Hide" : "Show"} ${name}`;
+  return (
+    <button type="button" onClick={onToggle} aria-expanded={open} aria-label={label} title={label}
+      className={`grid size-6 place-items-center rounded-[var(--radius-input)] text-muted hover:bg-paper-3 hover:text-ink ${className}`}>
+      <Chevron dir={(side === "left") === open ? "left" : "right"} />
+    </button>
+  );
+}
+
+/** A collapsible sidebar beside a main area: open, it shows its content with a handle in its top corner; closed, a thin rail
+ * with the handle. */
+export function SidePanel({ side, open, name, onToggle, className = "", testId, children }: {
+  side: "left" | "right"; open: boolean; name: string; onToggle: () => void; className?: string; testId?: string; children: ReactNode;
+}) {
+  const border = side === "left" ? "border-b lg:border-r lg:border-b-0" : "border-t lg:border-t-0 lg:border-l";
+  const handle = <CollapseHandle side={side} open={open} name={name} onToggle={onToggle} className={open ? "absolute top-2 right-2" : ""} />;
+  if (!open) return <div className={`flex justify-end border-rule p-1.5 lg:block ${border}`}>{handle}</div>;
+  return <div className={`relative min-h-0 overflow-auto border-rule ${border} ${className}`} data-testid={testId}>{handle}{children}</div>;
+}
+
 export function Panel({ title, actions, children, className = "", bodyClass = "p-4", id }: {
   title?: ReactNode; actions?: ReactNode; children: ReactNode; className?: string; bodyClass?: string; id?: string;
 }) {

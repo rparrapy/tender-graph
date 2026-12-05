@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, NavLink, Outlet, Route, Routes } from "react-router";
+import { CollapseHandle } from "./components/ui";
 import "./index.css";
 import { AnalystPage } from "./pages/Analyst";
 import { CompaniesPage, CompanyPage } from "./pages/Companies";
@@ -31,6 +32,9 @@ function Mark() {
 
 function Shell() {
   const [open, setOpen] = useState(false);
+  // Collapsing the navigation on wide screens leaves a rail with the logo; the choice is remembered.
+  const [wide, setWide] = useState(() => localStorage.getItem("nav") !== "collapsed");
+  const toggleNav = () => setWide((w) => { localStorage.setItem("nav", w ? "collapsed" : "open"); return !w; });
   const links = NAV.map(([to, label]) => (
     <NavLink key={to} to={to} end={to === "/"} onClick={() => setOpen(false)}
       className={({ isActive }) => `block rounded-[var(--radius-input)] px-3 py-1.5 text-sm font-medium ${isActive
@@ -39,15 +43,16 @@ function Shell() {
     </NavLink>
   ));
   return (
-    <div className="min-h-dvh lg:grid lg:grid-cols-[13.5rem_minmax(0,1fr)]">
+    <div className={`min-h-dvh lg:grid ${wide ? "lg:grid-cols-[13.5rem_minmax(0,1fr)]" : "lg:grid-cols-[3rem_minmax(0,1fr)]"}`}>
       <a href="#main" className="visually-hidden focus:not-sr-only">Skip to content</a>
       <aside className="border-rule bg-paper-2 lg:sticky lg:top-0 lg:h-dvh lg:border-r">
-        <div className="flex items-center justify-between px-4 py-3 lg:py-4">
-          <NavLink to="/" className="flex items-center gap-2 font-semibold tracking-[-0.02em]"><Mark />TenderGraph</NavLink>
+        <div className={`flex items-center justify-between px-4 py-3 lg:py-4 ${wide ? "" : "lg:flex-col lg:gap-3 lg:px-0"}`}>
+          <NavLink to="/" className="flex items-center gap-2 font-semibold tracking-[-0.02em]" aria-label="TenderGraph"><Mark /><span className={wide ? "" : "lg:hidden"}>TenderGraph</span></NavLink>
           <button className="btn btn-sm lg:hidden" aria-expanded={open} aria-controls="nav" onClick={() => setOpen((o) => !o)}>Menu</button>
+          <div className="hidden lg:block"><CollapseHandle side="left" open={wide} name="navigation" onToggle={toggleNav} /></div>
         </div>
-        <nav id="nav" aria-label="Main" className={`${open ? "block" : "hidden"} space-y-0.5 px-2 pb-3 lg:block`}>{links}</nav>
-        <p className="hidden px-4 pt-4 text-xs leading-relaxed text-muted lg:block">
+        <nav id="nav" aria-label="Main" className={`${open ? "block" : "hidden"} space-y-0.5 px-2 pb-3 ${wide ? "lg:block" : ""}`}>{links}</nav>
+        <p className={`hidden px-4 pt-4 text-xs leading-relaxed text-muted ${wide ? "lg:block" : ""}`}>
           Public data from DNCP Paraguay (OCDS), 2024–2026, IT equipment and services.
         </p>
       </aside>

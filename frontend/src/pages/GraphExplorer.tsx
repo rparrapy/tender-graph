@@ -1,14 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router";
 import { api, nodePath, type S } from "../api/client";
-import { GraphView, kind, NodeDetails, type Graph } from "../components/GraphView";
-import { Empty, ErrorNote, PageHeader, Panel } from "../components/ui";
+import { FullscreenControls, GraphView, kind, NodeDetails, useFullscreen, type Graph } from "../components/GraphView";
+import { Empty, ErrorNote, PageHeader, Panel, SidePanel } from "../components/ui";
 
 /** Grid columns for each combination of open side panels (static strings, so Tailwind sees them). */
 const COLS: Record<string, string> = {
-  "11": "lg:grid-cols-[13rem_minmax(0,1fr)_19rem]", "10": "lg:grid-cols-[13rem_minmax(0,1fr)]",
-  "01": "lg:grid-cols-[minmax(0,1fr)_19rem]", "00": "lg:grid-cols-1",
+  "11": "lg:grid-cols-[13rem_minmax(0,1fr)_19rem]", "10": "lg:grid-cols-[13rem_minmax(0,1fr)_2.25rem]",
+  "01": "lg:grid-cols-[2.25rem_minmax(0,1fr)_19rem]", "00": "lg:grid-cols-[2.25rem_minmax(0,1fr)_2.25rem]",
 };
 
 const EMPTY: Graph = { nodes: [], edges: [], truncated: false, highlightedNodeIds: [], evidence_nodes: {} };
@@ -39,10 +39,10 @@ export function GraphExplorerPage() {
   const [labels, setLabels] = useState(false);
   const [error, setError] = useState<unknown>(null);
   const [loading, setLoading] = useState(false);
-  const [full, setFull] = useState(false);
+  const fs = useFullscreen();
+  const full = fs.full;
   const [showFilters, setShowFilters] = useState(true);
   const [showDetails, setShowDetails] = useState(true);
-  const shell = useRef<HTMLDivElement>(null);
   const expanded = useMemo(() => new Set((graph.nodes as ENode[]).map((n) => n.expandedFrom).filter(Boolean)), [graph]);
   const features = useQuery({ queryKey: ["features"], queryFn: () => api.get<S["Features"]>("/config/features") });
   const schema = useQuery({ queryKey: ["graph-schema"], queryFn: () => api.get<S["GraphSchemaResponse"]>("/graph/schema") });
@@ -86,22 +86,6 @@ export function GraphExplorerPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focus]);
 
-  // Fullscreen covers the window; the browser's own fullscreen is used too when it allows it. Escape leaves either.
-  const setFullscreen = (on: boolean) => {
-    setFull(on);
-    if (on) shell.current?.requestFullscreen?.().catch(() => {});
-    else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-  };
-  useEffect(() => {
-    if (!full) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setFullscreen(false); };
-    const onChange = () => { if (!document.fullscreenElement) setFull(false); };
-    window.addEventListener("keydown", onKey);
-    document.addEventListener("fullscreenchange", onChange);
-    return () => { window.removeEventListener("keydown", onKey); document.removeEventListener("fullscreenchange", onChange); };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [full]);
-
   const types = useMemo(() => [...new Set(graph.nodes.map(kind))].sort(), [graph]);
   const relCounts = useMemo(() => {
     const c: Record<string, number> = {};
@@ -113,7 +97,7 @@ export function GraphExplorerPage() {
   return (
     <>
       <PageHeader title="Knowledge graph">Start from a tender or company, then expand step by step. The graph shows a selected neighborhood, never the whole database.</PageHeader>
-      <div ref={shell} className={full ? "fixed inset-0 z-[var(--z-modal)] bg-paper p-2" : ""}>
+      <div ref={fs.ref} className={full ? "fixed inset-0 z-[var(--z-modal)] bg-paper p-2" : ""}>
       <Panel className={full ? "flex h-full flex-col" : ""} bodyClass={full ? "flex min-h-0 flex-1 flex-col p-0" : "p-0"}>
         <div className="flex flex-wrap items-end gap-3 border-b border-rule p-3">
           <form className="relative min-w-[18rem] flex-1" onSubmit={(e) => { e.preventDefault(); setTerm(q.trim()); }}>
@@ -140,8 +124,8 @@ export function GraphExplorerPage() {
           <button className="btn" disabled={!graph.nodes.length} onClick={() => { setGraph(EMPTY); setSelected(null); setSp({}); }}>Reset</button>
         </div>
         <div className={`grid ${COLS[`${+showFilters}${+showDetails}`]} ${full ? "min-h-0 flex-1 lg:grid-rows-[minmax(0,1fr)]" : "min-h-[620px]"}`}>
-          <div className={`space-y-4 overflow-auto border-b border-rule p-3 text-sm lg:border-r lg:border-b-0 ${showFilters ? "" : "hidden"}`}
-            data-testid="graph-filters">
+          <SidePanel side="left" name="filters" open={showFilters} onToggle={() => setShowFilters((v) => !v)}
+            className="space-y-4 p-3 text-sm" testId="graph-filters">
             <fieldset>
               <legend className="label mb-1">Node types</legend>
               {types.length === 0 && <p className="text-xs text-muted">Shown once a graph is loaded.</p>}
@@ -159,7 +143,7 @@ export function GraphExplorerPage() {
               </ul>
             </div>
             <p className="text-xs text-muted">{graph.nodes.length} of at most {max} nodes. Double-click a node to expand it, and again to collapse it.</p>
-          </div>
+          </SidePanel>
           <div className={`relative ${full ? "min-h-[320px]" : "min-h-[520px]"}`}>
             {error ? <div className="p-3"><ErrorNote error={error} /></div> : !graph.nodes.length ? (
               <div className="p-4">
@@ -171,17 +155,12 @@ export function GraphExplorerPage() {
               <GraphView graph={graph} selected={selected?.id} onSelect={setSelected} hiddenTypes={hidden} showEdgeLabels={labels}
                 height="100%" onExpand={(n) => toggleNode(n.id)} centerOn={focus} toolbar={<>
                   {loading && <span className="text-xs text-muted">Loading…</span>}
-                  <button className="btn btn-sm" onClick={() => setShowFilters((v) => !v)} aria-pressed={!showFilters}>
-                    {showFilters ? "Hide filters" : "Show filters"}</button>
-                  <button className="btn btn-sm" onClick={() => setShowDetails((v) => !v)} aria-pressed={!showDetails}>
-                    {showDetails ? "Hide details" : "Show details"}</button>
-                  <button className="btn btn-sm" onClick={() => setFullscreen(!full)} aria-pressed={full}
-                    title={full ? "Leave fullscreen (Esc)" : "Fill the screen with the graph"}>{full ? "Exit fullscreen" : "Fullscreen"}</button>
+                  <FullscreenControls fs={fs} />
                 </>} />
             )}
           </div>
-          <div className={`overflow-auto border-t border-rule p-3 lg:border-t-0 lg:border-l ${showDetails ? "" : "hidden"}`}
-            data-testid="graph-details">
+          <SidePanel side="right" name="details" open={showDetails} onToggle={() => setShowDetails((v) => !v)}
+            className="p-3" testId="graph-details">
             {selected ? <NodeDetails node={selected} onExpand={(n) => expand(n.id)}
               onCollapse={expanded.has(selected.id) ? (n) => collapse(n.id) : undefined} /> : (
               <div className="space-y-2 text-sm text-muted">
@@ -189,7 +168,7 @@ export function GraphExplorerPage() {
                 {schema.data && <p className="text-xs">{schema.data.labels.length} node types and {schema.data.relationships.length} relationship types in the ontology.</p>}
               </div>
             )}
-          </div>
+          </SidePanel>
         </div>
       </Panel>
       </div>

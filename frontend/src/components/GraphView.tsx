@@ -1,8 +1,36 @@
-import { forwardRef, lazy, Suspense, useMemo, useRef, useState, type ReactNode } from "react";
+import { forwardRef, lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { GraphCanvasProps, GraphCanvasRef, GraphEdge as RGEdge, GraphNode as RGNode, Theme } from "reagraph";
 import type { S } from "../api/client";
 import { num } from "../lib/format";
 import { Badge, Empty } from "./ui";
+
+/** Fullscreen for a graph workspace: `ref` goes on the element that covers the window while `full` is set. The browser's
+ * own fullscreen is used too when it allows it; Escape, or leaving the browser's fullscreen, ends it. */
+export function useFullscreen() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [full, setFull] = useState(false);
+  const setFullscreen = (on: boolean) => {
+    setFull(on);
+    if (on) ref.current?.requestFullscreen?.().catch(() => {});
+    else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  };
+  useEffect(() => {
+    if (!full) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setFull(false); };
+    const onChange = () => { if (!document.fullscreenElement) setFull(false); };
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("fullscreenchange", onChange);
+    return () => { window.removeEventListener("keydown", onKey); document.removeEventListener("fullscreenchange", onChange); };
+  }, [full]);
+  return { ref, full, setFullscreen };
+}
+
+export function FullscreenControls({ fs }: { fs: ReturnType<typeof useFullscreen> }) {
+  return (
+    <button className="btn btn-sm" onClick={() => fs.setFullscreen(!fs.full)} aria-pressed={fs.full}
+      title={fs.full ? "Leave fullscreen (Esc)" : "Fill the screen with the graph"}>{fs.full ? "Exit fullscreen" : "Fullscreen"}</button>
+  );
+}
 
 /** White building glyph on a transparent PNG, drawn with the 2D canvas API: PNG textures load in every WebGL browser,
  * while SVG data URLs fail in some, which left buyer nodes invisible. */
