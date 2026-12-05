@@ -107,6 +107,12 @@ def test_neighbors_are_bounded_and_mix_relationship_types(client):
     # A busy relationship type listed first must not crowd out the others.
     rows = [{"t": "HAS_BID", "i": i} for i in range(5)] + [{"t": "HAS_AWARD", "i": 9}, {"t": "PUBLISHES", "i": 8}]
     assert [r["t"] for r in _round_robin(rows, 4)] == ["HAS_BID", "HAS_AWARD", "PUBLISHES", "HAS_BID"]
+    # Expanding an award shows who it beat: the losing bidder, but not the winner a second time.
+    t1 = client.get(f"{API}/graph/nodes/tender:{OCID[1]}/neighbors", params={"rel_type": "HAS_AWARD"}).json()
+    award = next(n["id"] for n in t1["nodes"] if n["type"] == "Award")
+    a = client.get(f"{API}/graph/nodes/{award}/neighbors").json()
+    assert [(e["source"], e["properties"]["outcome"]) for e in a["edges"] if e["label"] == "COMPETED_FOR"] == \
+        [(ORG["secusoft"], "unsuccessful")]
     assert client.get(f"{API}/graph/nodes/tender:ocds-missing-1/neighbors").status_code == 404
     assert client.get(f"{API}/graph/nodes/nolabel:1").status_code == 404
     # DNCP document ids contain '/'.

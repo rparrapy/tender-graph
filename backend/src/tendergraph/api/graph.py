@@ -11,6 +11,7 @@ from tendergraph.graph.schema import COLORS, LABELS, RELATIONSHIPS, label_of
 from tendergraph.graph.serialization import GraphBuilder
 
 router = APIRouter(prefix="/graph", tags=["graph"])
+MAX_RIVALS = 30  # other bidders shown when an award is expanded
 MAX_BUYERS = 20  # an expansion adds at most `limit` neighbours, whose tenders have at most this many buyers in view
 
 
@@ -49,6 +50,25 @@ def _round_robin(rows: list[dict], limit: int) -> list[dict]:
     return out
 
 
+async def _add_rivals(db, g: GraphBuilder, award_id: str) -> None:
+    """Bids are linked to lots, not awards, so an award's own neighbours never include who it beat. Add every bidder on
+    the award's lots (or, for an award without lots, on its tender) with a derived COMPETED_FOR edge to the award."""
+    rows = await db.aquery(
+        "MATCH (a:Award {id: $id})-[:FOR_LOT]->(:Lot)<-[:FOR_LOT]-(b:Bid)-[:SUBMITTED_BY]->(o:Organization) "
+        "RETURN o, b.outcome AS outcome", {"id": award_id})
+    if not rows:
+        rows = await db.aquery(
+            "MATCH (:Tender)-[:HAS_AWARD]->(a:Award {id: $id}), (t:Tender)-[:HAS_BID]->(b:Bid)-[:SUBMITTED_BY]->(o:Organization) "
+            "WHERE t.ocid = a.ocid RETURN o, b.outcome AS outcome", {"id": award_id})
+    best: dict[str, dict] = {}  # one edge per bidder; a bidder that won any lot of this award shows as such
+    for r in rows:
+        if r["o"]["id"] not in best or r["outcome"] in ("awarded", "partially_awarded"):
+            best[r["o"]["id"]] = r
+    for oid, r in [x for x in best.items() if x[0] not in g.nodes][:MAX_RIVALS]:  # the winner is already linked
+        g.add_node(r["o"], 0.5)
+        g.add_edge(oid, "COMPETED_FOR", award_id, {"outcome": r["outcome"]}, derived=True)
+
+
 @router.get("/nodes/{node_id:path}/neighbors", response_model=s.GraphResponse)
 async def neighbors(node_id: str, st: AppState = Depends(get_state), limit: int = Query(25, ge=1, le=100),
                     rel_type: str | None = Query(None, pattern=r"^[A-Z_]+$"),
@@ -64,7 +84,7 @@ async def neighbors(node_id: str, st: AppState = Depends(get_state), limit: int 
         "ORDER BY CASE WHEN m:Item OR m:BidItem OR m:Document THEN 1 ELSE 0 END, coalesce(m.date_published, m.date, '') DESC "
         "LIMIT $lim", {"id": node_id, "rel": rel_type, "lim": limit * 10})
     rows = _round_robin(rows, limit)
-    g = GraphBuilder(limit + 1 + MAX_BUYERS, limit * 3)
+    g = GraphBuilder(limit + 1 + MAX_BUYERS + MAX_RIVALS, limit * 3 + MAX_RIVALS)
     if not rows:
         base = await db.aquery(f"MATCH (n:{label} {{id: $id}}) RETURN n", {"id": node_id})
         if not base:
@@ -77,6 +97,8 @@ async def neighbors(node_id: str, st: AppState = Depends(get_state), limit: int 
         g.add_node(r["m"], 0.5)
         a, b = (node_id, r["m"]["id"]) if r["outgoing"] else (r["m"]["id"], node_id)
         g.add_edge(a, r["t"], b)
+    if label == "Award":
+        await _add_rivals(db, g, node_id)
     await asyncio.to_thread(g.enrich, db, True)
     return g.build()
 
