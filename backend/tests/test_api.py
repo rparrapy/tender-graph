@@ -101,9 +101,15 @@ def test_neighbors_are_bounded_and_mix_relationship_types(client):
     by_id = {n["id"]: n for n in g["nodes"]}
     for e in official:
         n = by_id[e["source"]]
-        assert n["label"] == n["properties"]["tender_title"]
+        assert n["label"].endswith(n["properties"]["tender_title"])
         assert any(d["source"] == n["id"] and d["target"] == n["properties"]["buyer_id"] for d in g["edges"] if d["derived"])
         assert by_id[n["properties"]["buyer_id"]]["properties"]["is_buyer"]
+    # One node per tender: the award where NetCorp won (T1, where it also bid), a single "Lost" bid elsewhere.
+    full = client.get(f"{API}/graph/nodes/{ORG['netcorp']}/neighbors", params={"limit": 50}).json()
+    per_tender = {n["properties"]["ocid"]: n for n in full["nodes"] if n["type"] in ("Bid", "Award")}
+    assert len(per_tender) == len([n for n in full["nodes"] if n["type"] in ("Bid", "Award")])
+    assert per_tender[OCID[1]]["type"] == "Award"
+    assert per_tender[OCID[4]]["label"] == "Lost · Cableado estructurado de oficinas"
     # A busy relationship type listed first must not crowd out the others.
     rows = [{"t": "HAS_BID", "i": i} for i in range(5)] + [{"t": "HAS_AWARD", "i": 9}, {"t": "PUBLISHES", "i": 8}]
     assert [r["t"] for r in _round_robin(rows, 4)] == ["HAS_BID", "HAS_AWARD", "PUBLISHES", "HAS_BID"]

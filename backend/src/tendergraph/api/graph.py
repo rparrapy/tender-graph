@@ -51,6 +51,27 @@ def _round_robin(rows: list[dict], limit: int) -> list[dict]:
     return out
 
 
+_BID_RANK = {"awarded": 0, "partially_awarded": 1, "pending": 2, "unsuccessful": 3}
+
+
+def _one_per_tender(rows: list[dict]) -> list[dict]:
+    """A vendor reaches a tender it won through both its bid and its award, and DNCP often lists several bids or awards
+    per tender. Keep one node per tender: its first award if the vendor won, otherwise its most telling bid."""
+    keep: dict[str, dict] = {}
+    for r in rows:
+        kind, ocid = r["m"]["id"].split(":", 1)[0], r["m"].get("ocid")
+        if kind not in ("bid", "award") or not ocid:
+            continue
+        cur = keep.get(ocid)
+        if cur is None or (kind == "award" and cur["m"]["id"].startswith("bid:")) or (
+                kind == "bid" and cur["m"]["id"].startswith("bid:")
+                and _BID_RANK.get(r["m"].get("outcome"), 9) < _BID_RANK.get(cur["m"].get("outcome"), 9)):
+            keep[ocid] = r
+    chosen = {id(r) for r in keep.values()}
+    return [r for r in rows if id(r) in chosen or r["m"]["id"].split(":", 1)[0] not in ("bid", "award")
+            or not r["m"].get("ocid")]
+
+
 def bid_label(p: dict) -> str:
     """Within its own tender every bid has the same title, so name it by its outcome instead."""
     o, won, of = p.get("outcome"), p.get("awarded_lots"), p.get("applicable_lots")
@@ -91,6 +112,8 @@ async def neighbors(node_id: str, st: AppState = Depends(get_state), limit: int 
         "RETURN n, m, type(r) AS t, startNode(r) = n AS outgoing "
         "ORDER BY CASE WHEN m:Item OR m:BidItem OR m:Document THEN 1 ELSE 0 END, coalesce(m.date_published, m.date, '') DESC "
         "LIMIT $lim", {"id": node_id, "rel": rel_type, "lim": limit * 10})
+    if label == "Organization":
+        rows = _one_per_tender(rows)
     rows = _round_robin(rows, limit)
     g = GraphBuilder(limit + 1 + MAX_BUYERS + MAX_RIVALS, limit * 3 + MAX_RIVALS)
     if not rows:
@@ -105,13 +128,16 @@ async def neighbors(node_id: str, st: AppState = Depends(get_state), limit: int 
         g.add_node(r["m"], 0.5)
         a, b = (node_id, r["m"]["id"]) if r["outgoing"] else (r["m"]["id"], node_id)
         g.add_edge(a, r["t"], b)
-    if label == "Award":
+    if label == "Award" and not rel_type:
         await _add_rivals(db, g, rows[0]["n"])
     await asyncio.to_thread(g.enrich, db, True)
-    if label == "Tender":
-        for n in g.nodes.values():
-            if n["type"] == "Bid" and n["properties"].get("ocid") == rows[0]["n"].get("ocid"):
-                n["label"] = bid_label(n["properties"])
+    for n in g.nodes.values():
+        if n["type"] != "Bid":
+            continue
+        if label == "Tender" and n["properties"].get("ocid") == rows[0]["n"].get("ocid"):
+            n["label"] = bid_label(n["properties"])  # every bid here is for this tender
+        elif label == "Organization":
+            n["label"] = f"{bid_label(n['properties'])} · {n['label']}"  # each node is a different tender
     return g.build()
 
 
